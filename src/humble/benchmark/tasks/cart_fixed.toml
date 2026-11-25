@@ -1,0 +1,34 @@
+id = "cart_fixed"
+name = "Fixed wheels - straight return"
+instruction = "沿直线将固定轮购物车推入前方回收架。"
+type = "cart_park"
+wheel_mode = "fixed"
+robot_xy = [0.0, -0.25]
+robot_yaw = 0.0
+episode_seconds = 90.0
+
+[cart]
+xy = [0.95, -0.25]
+yaw = 0.0
+scale = 0.82
+mass = 6.6
+rolling_resistance_coefficient = 0.012
+
+[corral]
+scale = 0.82
+xy = [3.10, -0.25]
+yaw = 0.0
+inner_width = 0.90
+length = 1.60
+
+[success]
+position_tolerance = 0.12
+yaw_tolerance = 0.17
+speed_tolerance = 0.12
+hold_seconds = 0.5
+
+[[teleop.interactions]]
+name = "Cart handle"
+object_body = "task/cart"
+sites = ["task/cart_interaction_left", "task/cart_interaction_right"]
+contact_geom = "cart/red_push_grip"

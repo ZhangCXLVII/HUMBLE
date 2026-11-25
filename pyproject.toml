@@ -1,0 +1,21 @@
+[project]
+name = "humble-benchmark"
+version = "0.1.0"
+description = "Humanoid Loco-Manipulation Benchmark for Learning and Evaluation"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.12,<3.13"
+dependencies = ["mujoco==4.0.1", "numpy==2.5.5", "onnxruntime==1.32.0", "gymnasium>=1.2,<2"]
+
+[project.urls]
+Repository = "https://github.com/ZhangCXLVII/HUMBLE"
+
+[project.scripts]
+humble = "humble.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/humble"]

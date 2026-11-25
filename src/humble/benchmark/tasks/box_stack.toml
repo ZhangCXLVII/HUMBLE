@@ -1,0 +1,33 @@
+id = "box_stack"
+name = "Red box onto blue box"
+instruction = "把红色箱子搬运到蓝色箱子上面。两个箱子开始时均在地上。"
+type = "box_stack"
+robot_xy = [0.0, 0.0]
+robot_yaw = 0.0
+episode_seconds = 90.0
+
+[source]
+color = "red"
+rgba = [0.80, 0.08, 0.07, 1.0]
+xy = [0.70, 0.0]
+half_size = [0.16, 0.16, 0.16]
+mass = 0.6
+
+[target]
+color = "blue"
+rgba = [0.07, 0.25, 0.74, 1.0]
+xy = [1.85, 0.55]
+half_size = [0.24, 0.24, 0.24]
+mass = 3.0
+
+[success]
+xy_tolerance = 0.07
+height_tolerance = 0.025
+speed_tolerance = 0.10
+hold_seconds = 0.5
+
+[[teleop.interactions]]
+name = "Source cube / carry"
+object_body = "task/source_box"
+sites = ["task/source_box_carry_left", "task/source_box_carry_right"]
+contact_geom = "task/source_box_collision"

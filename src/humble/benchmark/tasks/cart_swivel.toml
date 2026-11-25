@@ -1,0 +1,49 @@
+id = "cart_swivel"
+name = "Swivel casters - turning return"
+instruction = "转向并将万向轮购物车推入侧前方的回收架。"
+type = "cart_park"
+wheel_mode = "swivel"
+robot_xy = [0.0, -0.85]
+robot_yaw = 0.0
+episode_seconds = 90.0
+
+[cart]
+xy = [0.95, -0.85]
+yaw = 0.0
+scale = 0.82
+mass = 8.5
+rolling_resistance_coefficient = 0.018
+wheel_mass_kg = 0.18
+caster_damping = 0.03
+caster_friction = 0.008
+
+[corral]
+scale = 0.82
+xy = [3.00, 1.10]
+yaw = 1.5707963267948966
+inner_width = 0.90
+length = 1.60
+
+[success]
+position_tolerance = 0.12
+yaw_tolerance = 0.17
+speed_tolerance = 0.12
+hold_seconds = 0.5
+
+[brake]
+travel_m = 0.025
+release_onset_m = 0.004
+fully_released_m = 0.010
+spring_stiffness = 300.0
+spring_damping = 10.0
+response_seconds = 0.06
+wheel_brake_torque_nm = 1.0
+wheel_brake_damping = 0.12
+caster_brake_torque_nm = 0.20
+
+[[teleop.interactions]]
+name = "Cart handle"
+object_body = "task/cart"
+frame_body = "cart/press_handle"
+sites = ["task/cart_interaction_left", "task/cart_interaction_right"]
+contact_geom = "cart/red_push_grip"

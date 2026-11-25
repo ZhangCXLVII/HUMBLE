@@ -1,0 +1,19 @@
+model = "unitree_dex3_1"
+source_revision = "157ff950351e5f535e03c5d85a16b7d594b3dbcc"
+# +X fingertips; +Z outward palm normal, +Y right-handed lateral axis.
+left_palm_position_wrist = [0.105, -0.016, 0.0]
+right_palm_position_wrist = [0.105, 0.016, 0.0]
+left_palm_quaternion_wrist = [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+right_palm_quaternion_wrist = [0.7071067811865476, -0.7071067811865476, 0.0, 0.0]
+finger_kp = 12.0
+finger_kv = 0.3
+effort_scale = 0.25
+joint_armature = 0.00015
+joint_damping = 0.03
+friction = [1.1, 0.012, 0.0002]
+close_seconds = 1.0
+# Order per hand: thumb0, thumb1, thumb2, middle0, middle1, index0, index1.
+left_open = [0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0]
+right_open = [0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0]
+left_closed = [0.0, 1.0, 1.3, -1.35, -1.5, -1.35, -1.5]
+right_closed = [0.0, -1.0, -1.3, 1.35, 1.5, 1.35, 1.5]

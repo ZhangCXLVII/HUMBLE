@@ -1,0 +1,5 @@
+[project]
+name = "humble-video"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.5", "pyarrow>=21,<30", "av>=16,<20"]

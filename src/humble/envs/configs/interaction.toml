@@ -1,0 +1,12 @@
+schema = "dex3-bimanual-se3-v2"
+bar_grasp_palm_offset = [-0.040, 0.0, 0.030]
+bar_grasp_half_spacing_m = 0.125
+# Wrist-to-palm calibration and articulated hand parameters are in dex3.toml.
+precontact_clearance = 0.12
+box_carry_height = 0.10
+orientation_tolerance_rad = 0.175
+position_tolerance_m = 0.025
+precontact_position_tolerance_m = 0.008
+box_precontact_position_tolerance_m = 0.020
+precontact_orientation_tolerance_rad = 0.12
+tracking_rotation_tolerance_rad = 0.262
