@@ -1,6 +1,6 @@
 """Seeded physical initializations. No state is edited after episode reset."""
 import numpy as np
-from humble.envs.controllers.geometry import yaw_quat, matrix
+from humble.envs.motion.pose import yaw_quat, matrix
 
 
 def randomize_initial_state(env,rng):
@@ -19,6 +19,7 @@ def randomize_initial_state(env,rng):
         cart_yaw=c['cart']['yaw']+rng.uniform(-.10,.10)
         rotation=matrix(yaw_quat(cart_yaw))[:2,:2]
         robot=initial+rotation@np.array([-.95+rng.uniform(-.05,.05),rng.uniform(-.04,.04)])
+        if getattr(env.robot,'kind','g1')=='r1_pro':robot-=rotation@np.array([.35,0.])
         yaw=cart_yaw+rng.uniform(-.05,.05)
         c['cart']['xy']=initial.tolist();c['cart']['yaw']=float(cart_yaw)
         if c['wheel_mode']=='fixed':

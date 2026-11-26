@@ -1,8 +1,7 @@
-"""MuJoCo-Jacobian IK in a separate MjData; never writes live simulation state."""
+"""G1 coupled bimanual and support-foot IK."""
 import mujoco
 import numpy as np
-from humble.envs.controllers.geometry import pose, orientation_error, matrix
-
+from humble.envs.motion.pose import pose, orientation_error, matrix, quaternion_of_site
 
 class G1Kinematics:
     def __init__(self,env):
@@ -93,7 +92,3 @@ class G1Kinematics:
         self.set(root,joints)
         return np.stack([pose(self.data.site_xpos[s].copy(),quaternion_of_site(self.data,s)) for s in self.palms])
 
-
-def quaternion_of_site(data,site):
-    q=np.empty(4);mujoco.mju_mat2Quat(q,data.site_xmat[site])
-    return q

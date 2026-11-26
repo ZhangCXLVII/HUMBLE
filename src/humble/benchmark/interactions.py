@@ -1,7 +1,7 @@
 """Object-centric SE(3) interaction frames, reusable by scripts or source demos."""
 import numpy as np
-from humble.envs.controllers.geometry import pose, relative, compose, matrix
-from humble.envs.controllers.kinematics import quaternion_of_site
+from humble.envs.motion.pose import pose, relative, compose, matrix
+from humble.envs.motion.pose import quaternion_of_site
 
 class InteractionFrames:
     def __init__(self,env,body_name,site_prefix,clearance=.12):

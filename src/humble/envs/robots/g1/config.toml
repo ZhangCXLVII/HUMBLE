@@ -1,3 +1,5 @@
+# Unitree G1 robot-specific configuration.
+[gripper]
 model = "unitree_dex3_1"
 source_revision = "157ff950351e5f535e03c5d85a16b7d594b3dbcc"
 # +X fingertips; +Z outward palm normal, +Y right-handed lateral axis.
@@ -17,3 +19,15 @@ left_open = [0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0]
 right_open = [0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0]
 left_closed = [0.0, 1.0, 1.3, -1.35, -1.5, -1.35, -1.5]
 right_closed = [0.0, -1.0, -1.3, 1.35, 1.5, 1.35, 1.5]
+
+[camera]
+name = "head_rgb"
+body = "robot/torso_link"
+position = [0.075, 0.0, 0.39]
+downward_pitch_deg = 35.0
+vertical_fov_deg = 70.0
+width = 640
+height = 480
+fps = 10
+# A declared simulation camera, not an unmeasured factory D435i calibration.
+calibration = "simulation_head_v1"

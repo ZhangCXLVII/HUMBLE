@@ -1,8 +1,8 @@
 """The only task-specific surface needed by the generic teleop tool."""
 from dataclasses import dataclass
 import numpy as np
-from humble.envs.controllers.geometry import pose
-from humble.envs.controllers.kinematics import quaternion_of_site
+from humble.envs.motion.pose import pose
+from humble.envs.motion.pose import quaternion_of_site
 
 PHASES=('idle','approach','contact','grasp','press','manipulate','dock','release','retreat','success')
 

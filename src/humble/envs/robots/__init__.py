@@ -1,1 +1,1 @@
-"""Independent Dex3-1 morphology, actuation and grasp observations."""
+"""Robot registrations and self-contained embodiment implementations."""

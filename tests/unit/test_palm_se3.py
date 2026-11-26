@@ -2,9 +2,9 @@ import unittest
 import numpy as np
 import mujoco
 from humble.envs.env import TaskEnv
-from humble.envs.controllers.geometry import pose,matrix,compose,rotation_quat,relative
-from humble.envs.controllers.kinematics import G1Kinematics,quaternion_of_site
-from humble.envs.controllers.trajectory import pose_errors,PoseSegment
+from humble.envs.motion.pose import pose,matrix,compose,rotation_quat,relative
+from humble.envs.robots.g1.ik import G1Kinematics,quaternion_of_site
+from humble.envs.motion.trajectory import pose_errors,PoseSegment
 from humble.envs.contracts import RootEEFReference
 
 

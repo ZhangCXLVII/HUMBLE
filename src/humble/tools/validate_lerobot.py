@@ -58,12 +58,14 @@ def check_scene(root):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--dataset-id',default='teleop_v1');p.add_argument('--scene');p.add_argument('--source',choices=['teleop','scripted_expert'],default='teleop');p.add_argument('--root',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--dataset-id',default='teleop_v1');p.add_argument('--scene');p.add_argument('--source',choices=['teleop','scripted_expert'],default='teleop');p.add_argument('--root',type=Path);p.add_argument('--robot',choices=['g1','r1_pro'],default='g1');a=p.parse_args()
     # Do not import the simulation collector in this isolated data environment.
     if a.root:root=a.root
     else:
         if not a.scene:p.error('--scene or --root is required')
-        root=WorkspacePaths.discover().dataset/a.source/a.dataset_id/a.scene
+        root=WorkspacePaths.discover().dataset/a.source/a.dataset_id
+        if a.robot!='g1':root=root/a.robot
+        root=root/a.scene
     print(json.dumps(check_scene(root),indent=2))
 
 

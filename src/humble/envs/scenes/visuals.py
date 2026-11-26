@@ -1,7 +1,7 @@
 """Display saved pelvis-relative commands as world frame axes, without physics."""
 import numpy as np
 import mujoco
-from humble.envs.controllers.geometry import compose, matrix
+from humble.envs.motion.pose import compose, matrix
 
 
 def place_target_frames(model,pelvis_world,eef_pelvis):

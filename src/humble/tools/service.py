@@ -28,7 +28,7 @@ def listening(port):
         return s.connect_ex(("127.0.0.1",port))==0
 
 
-def manage(action,scene="cart_brake_straight",port=8080,open_browser=False,*,mode='view',dataset_id='teleop_v1',video=None):
+def manage(action,scene="cart_brake_straight",port=8080,open_browser=False,*,mode='view',dataset_id='teleop_v1',video=None,robot='g1'):
     paths=WorkspacePaths.discover();record=paths.runtime/f"services/scenes-{port}.json"
     record.parent.mkdir(parents=True,exist_ok=True)
     info=json.loads(record.read_text()) if record.exists() else None
@@ -52,7 +52,7 @@ def manage(action,scene="cart_brake_straight",port=8080,open_browser=False,*,mod
             ensure_profile('video',paths)
         log=paths.runtime/f"services/studio-{port}.console.log";log.parent.mkdir(parents=True,exist_ok=True)
         with log.open("ab") as stream:
-            command=[sys.executable,"-m","humble.cli",mode,"--scene",scene,"--port",str(port)]
+            command=[sys.executable,"-m","humble.cli",mode,"--scene",scene,"--port",str(port),"--robot",robot]
             if mode=='teleop':
                 command+=['--dataset-id',dataset_id]
                 if video is False:command+=['--no-video']
@@ -68,7 +68,7 @@ def manage(action,scene="cart_brake_straight",port=8080,open_browser=False,*,mod
             if ready:break
             time.sleep(.1)
         if not ready:p.terminate();raise RuntimeError(f"启动超时，请查看 {log}")
-        info={"pid":p.pid,"fingerprint":fingerprint(p.pid),"initial_scene":scene,"port":port,'mode':mode}
+        info={"pid":p.pid,"fingerprint":fingerprint(p.pid),"initial_scene":scene,"port":port,'mode':mode,'robot':robot}
         record.write_text(json.dumps(info,indent=2)+"\n",encoding="utf8")
     print(f"场景服务已就绪：{url}；可在 Scene 下拉框切换场景。")
     if open_browser:webbrowser.open(url)

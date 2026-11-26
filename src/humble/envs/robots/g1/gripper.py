@@ -1,13 +1,13 @@
 """14 independent position servos; no finger enters the 29D body controller."""
 import tomllib
 import numpy as np
-from humble.envs.controllers.geometry import smoothstep
+from humble.envs.motion.pose import smoothstep
 
 FINGERS=('thumb_0','thumb_1','thumb_2','middle_0','middle_1','index_0','index_1')
 
 class Dex3Controller:
     def __init__(self,model,paths):
-        self.model=model;self.settings=tomllib.loads((paths.configs/'dex3.toml').read_text())
+        self.model=model;self.settings=tomllib.loads(paths.robot_config('g1').read_text())['gripper']
         names=['dex3/'+side+'_hand_'+finger+'_joint' for side in ['left','right'] for finger in FINGERS]
         self.enabled=all(model.joint(n).id>=0 for n in names) if any(model.joint(j).name.startswith('dex3/') for j in range(model.njnt)) else False
         if not self.enabled:return

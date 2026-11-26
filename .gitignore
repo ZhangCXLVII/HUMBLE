@@ -1,67 +1,68 @@
-# Local agent instructions and session state
+# Root publication allowlist. Other root files/directories stay local.
+# LICENSE is required by pyproject.toml; run.py is the public code launcher.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/pyproject.toml
+!/uv.lock
+!/run.py
+!/src/
+!/examples/
+!/tests/
+!/media/
+!/assets/
+
+# Keep an empty assets directory in Git, never the downloaded resources.
+/assets/*
+!/assets/.gitkeep
+
+# Local agent instructions, tool state and credentials, at any depth.
 AGENTS.md
-**/AGENTS.md
-**/AGENT.md
+AGENT.md
 CLAUDE.md
-**/CLAUDE.md
-.codex/
+GEMINI.md
 .agents/
+.codex/
 .claude/
 .cursor/
+.github/copilot-instructions.md
+.github/agents/
+.github/prompts/
 ccfa-workfiles/
-# Local-only documentation and pre-release utilities
-/docs/
-NOTICE
-CITATION.cff
-CHANGELOG.md
-CONTRIBUTING.md
-uvw
-dataw
-validate-dataw
-/scripts/
-/configs/
-/tools/
-/resources.json
-src/agentic_humanoid/
-# Python/build caches
+.env
+.env.*
+*.local.toml
+
+# Retired source package and local development outputs.
+/src/agentic_humanoid/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 *.egg-info/
 .venv*/
 build/
 dist/
+node_modules/
 .DS_Store
-.env
-*.local.toml
-# Large resources and outputs belong outside the source repository
-/Assets/
-/Dataset/
-/CKPT/
-/runtime/
-/assets/
-/weights/
-/datasets/
-/checkpoints/
-/runs/
-/logs/
-/outputs/
+
+# Weights, simulation resources, data and recordings stay local.
 *.pt
 *.pth
+*.ckpt
+*.safetensors
 *.onnx
 *.npz
 *.npy
 *.mjb
 *.glb
 *.stl
+*.STL
 *.obj
+*.mtl
 *.bin
 *.mp4
 
-GEMINI.md
-**/GEMINI.md
-.github/copilot-instructions.md
-.github/agents/
-.github/prompts/
-node_modules/
+# Ignoring does not untrack files already committed to Git.

@@ -80,3 +80,9 @@ def interpolate(a,b,u):
 def smoothstep(u):
     u=np.clip(u,0,1)
     return u*u*u*(10+u*(-15+6*u))
+
+
+def quaternion_of_site(data,site):
+    q=np.empty(4);mujoco.mju_mat2Quat(q,data.site_xmat[site])
+    return q
+

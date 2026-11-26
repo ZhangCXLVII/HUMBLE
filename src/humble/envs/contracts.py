@@ -35,11 +35,11 @@ class RootEEFReference:
 
     @classmethod
     def from_world(cls,root_world,eef_world,pelvis_world,*,walking=False,root_twist_world=None):
-        from humble.envs.controllers.geometry import relative
+        from humble.envs.motion.pose import relative
         return cls(root_world,np.stack([relative(pelvis_world,p) for p in eef_world]),walking,root_twist_world=root_twist_world)
 
     def world_targets(self,pelvis_world):
-        from humble.envs.controllers.geometry import compose
+        from humble.envs.motion.pose import compose
         return self.root_world.copy(),np.stack([compose(pelvis_world,p) for p in self.eef_pelvis])
 
 

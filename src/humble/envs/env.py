@@ -13,18 +13,22 @@ from humble.envs.scenes import build_scene, load_config
 class TaskEnv(gym.Env):
     metadata = {"render_modes": [], "render_fps": 50}
 
-    def __init__(self, scene="box_stack", *, paths=None, model=None, data=None):
+    def __init__(self, scene="box_stack", *, paths=None, model=None, data=None, robot="g1"):
         self.paths=paths or WorkspacePaths.discover()
         self.scene=scene
         self.config=load_config(scene,self.paths)
-        self.model=model if model is not None else mujoco.MjModel.from_binary_path(str(build_scene(scene,self.paths)))
+        self.robot_kind=robot
+        if robot != "g1":
+            self.config['robot']=robot
+            yaw=self.config['robot_yaw']
+            self.config['robot_xy']=(np.array(self.config['robot_xy'])-.35*np.array([np.cos(yaw),np.sin(yaw)])).tolist()
+        self.model=model if model is not None else mujoco.MjModel.from_binary_path(str(build_scene(scene,self.paths,robot=robot)))
         self.data=data if data is not None else mujoco.MjData(self.model)
         self._base_config=copy.deepcopy(self.config)
         self._body_pos=self.model.body_pos.copy();self._body_quat=self.model.body_quat.copy()
-        self.robot=RobotMap(self.model,self.paths)
-        from humble.envs.robots.dex3 import Dex3Controller
+        from humble.envs.robots.registry import robot_components
         from humble.envs.scenes.brake import DeadManBrake
-        self.hands=Dex3Controller(self.model,self.paths)
+        self.robot,self.hands=robot_components(self.model,self.paths,robot)
         self.brake=DeadManBrake(self.model,self.data,self.config)
         self.dt=.02
         self.decimation=round(self.dt/self.model.opt.timestep)
@@ -32,9 +36,9 @@ class TaskEnv(gym.Env):
             raise ValueError("Task control period must be 20 ms")
         self.object_names=["task/source_box","task/target_box"] if self.config["type"]=="box_stack" else ["task/cart"]
         self.object_ids=[self.model.body(n).id for n in self.object_names]
-        self.action_space=spaces.Box(-np.inf,np.inf,(29,),np.float32)
+        self.action_space=spaces.Box(-np.inf,np.inf,(self.robot.body_dof,),np.float32)
         self.observation_space=spaces.Dict({
-            "robot_state":spaces.Box(-np.inf,np.inf,(71,),np.float32),
+            "robot_state":spaces.Box(-np.inf,np.inf,(self.robot.state_dimension,),np.float32),
             "object_poses":spaces.Box(-np.inf,np.inf,(len(self.object_ids),7),np.float32),
             "goal":spaces.Box(-np.inf,np.inf,(7,),np.float32),
         })
@@ -50,6 +54,8 @@ class TaskEnv(gym.Env):
             from humble.benchmark.tasks.initialization import randomize_initial_state
             self.initialization=randomize_initial_state(self,self.np_random)
         self.hands.reset(self.data);self.brake.reset()
+        if self.robot.kind == 'r1_pro':
+            self.robot._steer_target[:]=0.;self.robot._drive_twist[:]=0.;self.robot.drive(self.data,np.zeros(6))
         mujoco.mj_forward(self.model,self.data)
         self.held_seconds=0.0
         return self.observation(),self.info()
@@ -101,7 +107,8 @@ class TaskEnv(gym.Env):
 
     def info(self):
         return {"scene":self.scene,"instruction":self.config["instruction"],"metrics":self.metrics(),
-                "is_success":self.held_seconds>=self.config["success"]["hold_seconds"],"control_dt":self.dt}
+                "is_success":self.held_seconds>=self.config["success"]["hold_seconds"],"control_dt":self.dt,
+                "robot":self.robot.kind,"root_body":self.robot.root_body_name}
 
     def step(self, action, hand_closure=None):
         self.robot.apply(self.data,action)
@@ -118,7 +125,7 @@ class TaskEnv(gym.Env):
         success=self.held_seconds>=self.config["success"]["hold_seconds"]
         state=self.robot.state(self.data)
         # Deep, upright squats are required to pick a floor-level box.
-        failed=state[2]<.20 or self.data.xmat[self.model.body('robot/pelvis').id,8]<.50
+        failed=state[2]<self.robot.fallen_height or self.data.xmat[self.model.body(self.robot.root_body_name).id,8]<.50
         terminated=bool(success or failed)
         truncated=bool(self.data.time>=self.config["episode_seconds"])
         info=self.info();info["robot_fallen"]=bool(failed)
@@ -136,26 +143,25 @@ class HumanoidEnv:
     """
     metadata = {"render_modes": ["rgb_array"], "render_fps": 50}
 
-    def __init__(self, task="box_stack", *, paths=None, render_mode=None):
-        from humble.envs.controllers import FrozenRealMimic
-        self.sim = TaskEnv(task, paths=paths)
-        self.tracker = FrozenRealMimic(self.sim.paths)
+    def __init__(self, task="box_stack", *, paths=None, render_mode=None, robot="g1"):
+        self.sim = TaskEnv(task, paths=paths, robot=robot)
         self.render_mode = render_mode
         self.renderer = None
         self.reset()
 
     def reset(self, *, seed=None, options=None):
-        from humble.envs.controllers.reference import ReferenceAdapter
+        from humble.envs.robots.registry import control_components
         self.sim.reset(seed=seed, options=options)
+        self.tracker,self.adapter=control_components(self.sim)
         self.tracker.reset(self.sim.robot.state(self.sim.data))
-        self.adapter = ReferenceAdapter(self.sim)
         return self.observation(), self.sim.info()
 
     def observation(self):
         from humble.envs.state import eef_pelvis
         state = self.sim.robot.state(self.sim.data)
+        n = self.sim.robot.body_dof
         hands = self.sim.hands.state(self.sim.data)
-        return {"state": np.r_[state[7:36], state[42:]].astype(np.float32),
+        return {"state": np.r_[state[7:7+n], state[13+n:]].astype(np.float32),
                 "eef_pose_pelvis": eef_pelvis(self.sim).astype(np.float32),
                 "hand_position": hands["position"].astype(np.float32),
                 "hand_velocity": hands["velocity"].astype(np.float32)}

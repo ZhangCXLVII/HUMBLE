@@ -10,10 +10,10 @@ from mujoco.studio.dear_imgui import dear_imgui as ig
 from humble.envs.viewer import SceneSim
 from humble.envs.paths import WorkspacePaths
 from humble.envs.scenes import SCENES, build_scene, load_config
-from humble.envs.controllers.reference import ReferenceAdapter
+from humble.envs.robots.g1.reference import ReferenceAdapter
 from humble.envs.state import root_pose, eef_world, object_states, contacts
-from humble.envs.controllers.geometry import yaw_of
-from humble.envs.controllers.geometry import orientation_error
+from humble.envs.motion.pose import yaw_of
+from humble.envs.motion.pose import orientation_error
 from humble.envs.scenes.visuals import place_target_frames
 from humble.tools.replay import apply_recorded_frame
 from humble.tools.teleop.controller import TaskSpaceTeleop
@@ -42,15 +42,17 @@ class TeleopApp(app.App):
     def apply_perturb(self):pass
 
 class TeleopSim(SceneSim):
-    def __init__(self,scene,paths,settings,dataset_id):
-        super().__init__(scene,paths);self.settings=settings;self.dataset_id=dataset_id;self.controller=None;self.session=None
+    def __init__(self,scene,paths,settings,dataset_id,robot="g1"):
+        super().__init__(scene,paths,robot=robot);self.settings=settings;self.dataset_id=dataset_id;self.controller=None;self.session=None
         self.last_high=None;self.last_reference=None;self.review_frame=0;self.review_play=False;self.error=''
     @messages.handler(priority=0)
     def _on_post_model(self,event:messages.PostModelEvent):
         super()._on_post_model(event)
         self.setup();self.report()
     def setup(self):
-        self.controller=TaskSpaceTeleop(self.env,self.settings);self.adapter=ReferenceAdapter(self.env)
+        from humble.envs.robots.registry import control_components
+        self.controller=TaskSpaceTeleop(self.env,self.settings);self.tracker,self.adapter=control_components(self.env)
+        self.tracker.reset(self.env.robot.state(self.env.data))
         self.session=DemoSession(self.env,self.controller,dataset_id=self.dataset_id,video=self.settings['video'],third_person=self.settings['third_person_video'])
         self.last_high=None;self.last_reference=None;self.review_frame=0;self.review_play=False;self.error=''
     def reset_live(self):
@@ -98,7 +100,7 @@ class TeleopSim(SceneSim):
             elif event.kind=='seek':self.review_frame=int(event.value);self.review_play=False
             elif event.kind=='scene':
                 if s.recording or s.pending:raise ValueError('Save or discard the current recording before changing scene')
-                self.scene=event.value;self.controller=None;self.handle.dispatch(messages.LoadModelEvent(path=str(build_scene(self.scene,self.paths))))
+                self.scene=event.value;self.controller=None;self.handle.dispatch(messages.LoadModelEvent(path=str(build_scene(self.scene,self.paths,robot=self.robot_kind))))
             elif event.kind=='video':
                 if s.recording or s.pending:raise ValueError('Change video settings between episodes')
                 self.settings['video']=event.value=='1';s.video=self.settings['video']
@@ -115,7 +117,7 @@ class TeleopSim(SceneSim):
         if interaction.contact_geom:
             grasp=e.hands.grasp_contacts(e.data,e.model.geom(interaction.contact_geom).id)
         if e.brake.enabled:mechanism=e.brake.state()
-        payload={'time':float(e.data.time),'root':root_pose(e).tolist(),'active':c.active,'bimanual':bool(c.bimanual or c.shift),'locked':c.locked,
+        payload={'robot':e.robot.kind,'controller':e.robot.controller_name,'time':float(e.data.time),'root':root_pose(e).tolist(),'active':c.active,'bimanual':bool(c.bimanual or c.shift),'locked':c.locked,
                  'phase':c.phase,'phases':c.phase_names,'success':c.success,'recording':s.recording,'pending':bool(s.pending),
                  'message':s.message,'error':self.error,'recorded_frames':len(s.recorder.rows) if s.recording else 0,
                  'review_frame':self.review_frame,'review_count':len(s.replay['sim_tick']) if s.replay else 0,'review_play':self.review_play,
@@ -162,7 +164,7 @@ class TeleopSim(SceneSim):
                 self.session.append(high,reference,target,self.tracker._last_action)
                 place_target_frames(self.env.model,state[:7],high.eef_pelvis)
                 self.env.step(target);self.tracker.observe_transition(self.env.robot.state(self.env.data))
-                if self.env.robot.state(self.env.data)[2]<.22:
+                if self.env.robot.state(self.env.data)[2]<self.env.robot.fallen_height+.02:
                     self.controller.failure='robot_fallen';self.step_control.set_pause_state(sim.PauseState.NORMAL_PAUSED);self.error='Robot fell; stop/review recording, then reset'
             except Exception as exc:
                 self.error=f'{type(exc).__name__}: {exc}';self.step_control.set_pause_state(sim.PauseState.NORMAL_PAUSED)
@@ -180,19 +182,23 @@ class TeleopPanel(plugin.ViewerPlugin):
     @messages.handler
     def on_status(self,event:TeleopStatus):self.status=event
     def send(self,kind,value=''):self.viewer.send_to_sim(TeleopCommand(kind,str(value)))
-    def overview(self):
+    def overview(self,initial=False):
         c=self.viewer.camera;c.type=mujoco.mjtCamera.mjCAMERA_FREE;c.lookat[:]=[1.25,-.2,.65];c.distance=4.7;c.azimuth=130;c.elevation=-23
+        if mujoco.mj_name2id(self.viewer.model,mujoco.mjtObj.mjOBJ_BODY,'robot/torso_link4')>=0:
+            base=self.viewer.model.key('init_state').qpos[:3] if initial else self.viewer.data.body('robot/base_link').xpos
+            c.lookat[:]=base+[-.35,-.25,.80];c.distance=4.5;c.elevation=-18
     @messages.handler(priority=0)
     def on_model(self,event:messages.PostModelEvent):
-        self.overview();self.viewer.vis_options.geomgroup[3]=0;self.viewer.vis_options.sitegroup[4:]=1
+        self.overview(initial=True);self.viewer.vis_options.geomgroup[3]=0;self.viewer.vis_options.sitegroup[4:]=1
         self.viewer.vis_options.flags[mujoco.mjtVisFlag.mjVIS_CONTACTPOINT]=1
     @messages.handler(priority=0)
     def on_gui(self,event:messages.BuildGuiEvent):
         ig.SetNextWindowPos(ig.Vec2(12,44),ig.Cond.FirstUseEver);ig.SetNextWindowSize(ig.Vec2(430,640),ig.Cond.FirstUseEver)
-        opened,_=ig.Begin('G1 task-space teleop')
+        opened,_=ig.Begin('HUMBLE task-space teleop')
         if opened and self.status:
             s=self.status.payload
             ig.Text('Select a hand, then move it with the mouse.')
+            ig.Text(s['controller'])
             self.camera_buttons()
             changed,index=ig.Combo('Scene',SCENES.index(self.status.scene),self.scene_names)
             if changed:self.send('scene',SCENES[index])
@@ -211,7 +217,7 @@ class TeleopPanel(plugin.ViewerPlugin):
             ig.TextWrapped('Drag in the 3D scene: move hand. Wheel: raise/lower. Alt / Option + drag: rotate wrist.')
             changed,both=ig.Checkbox('Bimanual (or hold Shift)',s['bimanual'])
             if changed:self.send('bimanual',int(both))
-            changed,follow=ig.Checkbox('Unlocked hands follow pelvis',s['follow'])
+            changed,follow=ig.Checkbox('Unlocked hands follow root',s['follow'])
             if changed:self.send('follow',int(follow))
             changed,i=ig.Combo('Interaction',s['interaction'],s['interactions'])
             if changed:self.send('interaction',i)
@@ -243,7 +249,7 @@ class TeleopPanel(plugin.ViewerPlugin):
                 ig.Text(f"{'RECORDING' if s['recording'] else 'Ready'} | {s['recorded_frames']} frames | success {s['success']}")
             ig.TextWrapped(s['message'])
             if s['error']:ig.TextWrapped(s['error'])
-            root=s['root'];ig.Text(f"Pelvis z {root[2]:.3f} m | yaw {np.rad2deg(yaw_of(root[3:])):+.1f} deg | Sys0 {s['sys0_ms']:.1f} ms")
+            root=s['root'];ig.Text(f"Root z {root[2]:.3f} m | yaw {np.rad2deg(yaw_of(root[3:])):+.1f} deg | control {s['sys0_ms']:.1f} ms")
             for h,side in enumerate(['L','R']):
                 p=np.asarray(s['eef'][h]);g=np.asarray(s['eef_target'][h]);err=np.linalg.norm(p[:3]-g[:3])
                 angle=np.rad2deg(np.linalg.norm(orientation_error(g[3:],p[3:])))
@@ -254,7 +260,7 @@ class TeleopPanel(plugin.ViewerPlugin):
             if s['grasp']:
                 ig.Text('Measured grasp L/R: '+str(s['grasp']['grasp'].tolist()))
                 if 'finger_contact' in s['grasp']:
-                    masks=s['grasp']['finger_contact'];ig.Text('Thumb/middle/index L/R: '+ ' / '.join(''.join('1' if v else '0' for v in hand) for hand in masks))
+                    masks=s['grasp']['finger_contact'];ig.Text('Finger contact L/R: '+ ' / '.join(''.join('1' if v else '0' for v in hand) for hand in masks))
             metrics=s['metrics']
             if 'position_error' in metrics:ig.Text(f"Goal distance {metrics['position_error']:.2f} m | yaw error {np.rad2deg(metrics['yaw_error']):+.1f} deg")
             elif 'xy_error' in metrics:ig.Text(f"Goal XY {metrics['xy_error']:.2f} m | height error {metrics['stack_height_error']:+.2f} m")
@@ -274,7 +280,9 @@ class TeleopPanel(plugin.ViewerPlugin):
         if ig.Button('Overview'):self.overview()
         ig.SameLine()
         if ig.Button('Follow robot'):
-            c=self.viewer.camera;c.type=mujoco.mjtCamera.mjCAMERA_TRACKING;c.trackbodyid=self.viewer.model.body('robot/pelvis').id;c.distance=2.6
+            c=self.viewer.camera;c.type=mujoco.mjtCamera.mjCAMERA_TRACKING
+            name='robot/torso_link4' if self.status and self.status.payload.get('robot')=='r1_pro' else 'robot/pelvis'
+            c.trackbodyid=self.viewer.model.body(name).id;c.distance=2.6
         ig.SameLine()
         if ig.Button('Ego RGB'):
             c=self.viewer.camera;c.type=mujoco.mjtCamera.mjCAMERA_FIXED;c.fixedcamid=self.viewer.model.camera('head_rgb').id
@@ -307,15 +315,15 @@ class TeleopPanel(plugin.ViewerPlugin):
             else:self.left_dragging=False
         else:self.viewer.send_to_sim(TeleopKeys())
 
-def teleop(scene='cart_brake_straight',port=8081,open_browser=False,paths=None,dataset_id='teleop_v1',video=None):
+def teleop(scene='cart_brake_straight',port=8081,open_browser=False,paths=None,dataset_id='teleop_v1',video=None,robot='g1'):
     paths=paths or WorkspacePaths.discover();settings=tomllib.loads((paths.teleop_config).read_text())
     if video is not None:settings['video']=video
     bind=web_server.bind_public_socket;web_server.bind_public_socket=lambda host,port=0:bind('127.0.0.1',port)
-    ini=paths.runtime/'config/teleop.ini';ini.parent.mkdir(parents=True,exist_ok=True);load,save,reset=ux.load_settings,ux.save_settings,ux.reset_config
+    ini=paths.runtime/('config/teleop.ini' if robot=='g1' else 'config/teleop-'+robot+'.ini');ini.parent.mkdir(parents=True,exist_ok=True);load,save,reset=ux.load_settings,ux.save_settings,ux.reset_config
     ux.load_settings=lambda ini_path='',def_theme=ux.GuiTheme.LIGHT:load(str(ini),def_theme)
     ux.save_settings=lambda theme,ini_path='':save(theme,str(ini));ux.reset_config=lambda ini_path='':reset(str(ini))
-    simulator=TeleopSim(scene,paths,settings,dataset_id)
+    simulator=TeleopSim(scene,paths,settings,dataset_id,robot=robot)
     config=viewer_protocol.ViewerConfig(title='HUMBLE - task-space teleop',gfx='web',http_port=port,open_browser=open_browser)
-    try:launch_web.run(config,model_path=str(build_scene(scene,paths)),plugins=[TeleopApp(app.Config(show_options=False,show_inspector=False)),simulator,TeleopPanel(paths)])
+    try:launch_web.run(config,model_path=str(build_scene(scene,paths,robot=robot)),plugins=[TeleopApp(app.Config(show_options=False,show_inspector=False)),simulator,TeleopPanel(paths)])
     finally:
         if simulator.session and simulator.session.recording and simulator.last_high is not None:simulator.session.stop(simulator.last_high,simulator.last_reference)

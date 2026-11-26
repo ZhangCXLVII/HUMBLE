@@ -3,8 +3,8 @@ import json
 import time
 import numpy as np
 import onnxruntime as ort
-from ..contracts import MotionReference
-from ..paths import WorkspacePaths
+from humble.envs.contracts import MotionReference
+from humble.envs.paths import WorkspacePaths
 
 
 class FrozenRealMimic:

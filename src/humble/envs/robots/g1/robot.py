@@ -6,6 +6,12 @@ from humble.envs.paths import WorkspacePaths
 
 
 class RobotMap:
+    kind = "g1"
+    root_body_name = "robot/pelvis"
+    controller_name = "G1 frozen RealMimic + Dex3"
+    body_dof = 29
+    state_dimension = 71
+    fallen_height = .20
     def __init__(self, model, paths=None):
         self.model = model
         self.meta = json.loads(((paths or WorkspacePaths.discover()).weights / "meta.json").read_text())

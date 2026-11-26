@@ -15,13 +15,23 @@ class ContractsTest(unittest.TestCase):
         with self.assertRaises(ValueError):MotionReference(invalid)
         self.assertEqual(MotionReference(np.zeros((10,71))).dt,.02)
 
-    def test_big_files_and_environments_cannot_live_in_repo(self):
+    def test_only_the_dedicated_assets_directory_can_live_in_repo(self):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/"repo";repo.mkdir()
             for variable in ["HUMBLE_ASSETS_ROOT","HUMBLE_DATASET_ROOT","HUMBLE_CKPT_ROOT","HUMBLE_RUNTIME_ROOT"]:
                 with self.subTest(variable=variable):
                     with patch.dict(os.environ,{"HUMBLE_REPO_ROOT":str(repo),variable:str(repo/"large-files")}):
                         with self.assertRaises(ValueError):WorkspacePaths.discover()
+
+    def test_default_assets_are_lowercase_and_inside_the_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo=(Path(temp)/'HUMBLE').resolve();repo.mkdir()
+            with patch.dict(os.environ,{'HUMBLE_REPO_ROOT':str(repo)},clear=True):
+                paths=WorkspacePaths.discover()
+                self.assertEqual(paths.assets,repo/'assets')
+                self.assertEqual(paths.runtime,repo.parent/'runtime')
+                self.assertEqual(paths.ckpt,repo.parent/'CKPT')
+                self.assertEqual(paths.dataset,repo.parent/'Dataset')
 
     def test_future_logs_stay_near_their_checkpoint_without_creating_directories(self):
         paths=WorkspacePaths(Path('/workspace/repo'),Path('/workspace/Assets'),Path('/workspace/Dataset'),Path('/workspace/CKPT'),Path('/workspace/runtime'))

@@ -6,8 +6,8 @@ clip is played. Predictions operate only on a separate kinematic MjData.
 """
 import numpy as np
 from humble.envs.contracts import MotionReference, RootEEFReference
-from humble.envs.controllers.geometry import pose, yaw_quat, yaw_of, wrap, matrix, interpolate, smoothstep, orientation_error, compose, relative, rotation_quat
-from humble.envs.controllers.kinematics import G1Kinematics
+from humble.envs.motion.pose import pose, yaw_quat, yaw_of, wrap, matrix, interpolate, smoothstep, orientation_error, compose, relative, rotation_quat
+from humble.envs.robots.g1.ik import G1Kinematics
 
 
 class ReferenceAdapter:

@@ -1,0 +1,523 @@
+{
+  "repository": "https://github.com/OpenGalaxea/GalaxeaManipSim",
+  "revision": "abe7f5161eeaa150e6eaffdf443af5df7f23f356",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/LICENSE",
+      "sha256": "10db29e13785435bf4fbf7054ee73bbf6801ef4bb4fd32cedea6127d5bae7a16",
+      "bytes": 10775
+    },
+    {
+      "path": "configs/settings_left.yaml",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/settings_left.yaml",
+      "sha256": "764aacbb88fac56915f48ba7f5983db99a4fe9b12e49302ff3ed1e8c152d7130",
+      "bytes": 172
+    },
+    {
+      "path": "configs/settings_right.yaml",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/settings_right.yaml",
+      "sha256": "931d7bacd6900440f3a34042afed36b902df0b327a848ccd36cbaaff9f9a7074",
+      "bytes": 174
+    },
+    {
+      "path": "configs/settings_torso.yaml",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/settings_torso.yaml",
+      "sha256": "e710efc39f858add6f4c1183b114cffccd48000645f22bad2f97ea77fec78a47",
+      "bytes": 172
+    },
+    {
+      "path": "configs/urdfs/r1_pro_left.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/urdfs/r1_pro_left.urdf",
+      "sha256": "707131fc636ee4903e9429881184136cbd34145930b935e4e543f4ce8af50a37",
+      "bytes": 16158
+    },
+    {
+      "path": "configs/urdfs/r1_pro_right.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/urdfs/r1_pro_right.urdf",
+      "sha256": "14ecc0e10b4dc1e4aa2bd5320c67b71ba08abfbaf54a5f67576ec3077bb2700d",
+      "bytes": 16231
+    },
+    {
+      "path": "configs/urdfs/r1pro.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/configs/urdfs/r1pro.urdf",
+      "sha256": "b51899c93b14a8af604ce8546208008397335012318860cac1d90f884391cdbb",
+      "bytes": 42337
+    },
+    {
+      "path": "meshes/base_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/base_link.STL",
+      "sha256": "9981b3d22c033936fa13ea5211c14f593bf28ebdb4934988e2a0a94d0c7f57e6",
+      "bytes": 8129584
+    },
+    {
+      "path": "meshes/base_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/base_link_collision.STL",
+      "sha256": "ad4a7b53b87fa108378827277ac2309244e642951030e1148d36979b43898077",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_base_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_base_link.STL",
+      "sha256": "94482f8b27c7e6c541cd7dd24e0c3baa5b3078224191d97f38cc3509faf305b0",
+      "bytes": 61684
+    },
+    {
+      "path": "meshes/left_arm_base_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_base_link_collision.STL",
+      "sha256": "926e0f0dfa95fe5335b0ca6a9170df0c216ea4e4da4402f4a336b0b1bd504235",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link1.STL",
+      "sha256": "94039e90eef58e91dd7475d0dba8d9d42c0a87acd773b435709980d6536832a2",
+      "bytes": 87084
+    },
+    {
+      "path": "meshes/left_arm_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link1_collision.STL",
+      "sha256": "1f8e0f4c3a14d46a2e48d243c662536ac69079300de4e552dd2825bbee21e89c",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link2.STL",
+      "sha256": "d88fe0ab337ef9c143dafc2d4ebe7a4735b0f1ac9a5dcb28aa96105a518ca005",
+      "bytes": 649484
+    },
+    {
+      "path": "meshes/left_arm_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link2_collision.STL",
+      "sha256": "7fbf799fa425ed14b8167a50d558b09250e6564f620114a99338957c9f422c21",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link3.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link3.STL",
+      "sha256": "0665aaba941a9c34025f54063433fca22352e3f055d1f078b063533bf34811f3",
+      "bytes": 452384
+    },
+    {
+      "path": "meshes/left_arm_link3_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link3_collision.STL",
+      "sha256": "5c96c4d99bec5c3a6246748698035f1bd54f9a4c019cc2fd9bcf37669d7c928a",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link4.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link4.STL",
+      "sha256": "2e26250085fc7f9850ab87acba12c0546f7647ebbdbcbaf18f127ecd0a7462a9",
+      "bytes": 573684
+    },
+    {
+      "path": "meshes/left_arm_link4_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link4_collision.STL",
+      "sha256": "e1d6d06bd04baf4bfb7231c925e29bac83433748bfc17380126b7f0cf1f21486",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link5.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link5.STL",
+      "sha256": "cf1516f9ba0c4df3fb5ac721a58da784bcef17eec116492d2ba7e840d4b58de8",
+      "bytes": 1126684
+    },
+    {
+      "path": "meshes/left_arm_link5_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link5_collision.STL",
+      "sha256": "23a1ecb1074556780473cd727036a80f8f8ed086d8a727165b3eed719501fdf8",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link6.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link6.STL",
+      "sha256": "edafb192f239c8b0aa89874980eb06c353b2c94c02b4d055707590b6cba80ac3",
+      "bytes": 306184
+    },
+    {
+      "path": "meshes/left_arm_link6_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link6_collision.STL",
+      "sha256": "fc12f7563fe450cd59bcb03d40d8b519b7cce7b24955dc115efd58231fad4aea",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_arm_link7.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link7.STL",
+      "sha256": "69e0583b37843885ec6330acdd0b6551da258d9429f7959ec06ce28f2996bd91",
+      "bytes": 336084
+    },
+    {
+      "path": "meshes/left_arm_link7_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_arm_link7_collision.STL",
+      "sha256": "eab3aa7ff0eae77f42dba6d7fd30bdfa20ea938338b3e2dfce5150db0d2721b2",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_gripper_finger_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_finger_link1.STL",
+      "sha256": "189e318354276aa82beb27e5741f9c980bd592bb53793d8702e29c1ab5a6439b",
+      "bytes": 260584
+    },
+    {
+      "path": "meshes/left_gripper_finger_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_finger_link1_collision.STL",
+      "sha256": "63c5daa52737b5288f817c47662d0284eafe961991de95a5ae7ce3213a55329a",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_gripper_finger_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_finger_link2.STL",
+      "sha256": "c98c36d176ed01017f1a9f6abea2fdc722e0fc894fd21fa9d5d978315aee5b09",
+      "bytes": 260584
+    },
+    {
+      "path": "meshes/left_gripper_finger_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_finger_link2_collision.STL",
+      "sha256": "13877ba3af6707ce9d22759a020ec7f2d2db2062792e743ca76d5e288913c0bf",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_gripper_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_link.STL",
+      "sha256": "52fc27faa43753734a5538ecd4df3773c8e13278d06d19358f44e0dbd25f5d6a",
+      "bytes": 132584
+    },
+    {
+      "path": "meshes/left_gripper_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_gripper_link_collision.STL",
+      "sha256": "87a16ffa4cf2785bb3099a6b8c3ce2fd3de8f08aea3e92489c15b2f469008bbf",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/left_realsense_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_realsense_link.STL",
+      "sha256": "5c007580839d74fe7b4d0d6b5273e2b520679f5f9f0916e9f6c8e25ef4b4d624",
+      "bytes": 653184
+    },
+    {
+      "path": "meshes/left_realsense_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/left_realsense_link_collision.STL",
+      "sha256": "8d3b9650f5994de2305e8d8e40622db6720582fa53b8bc08cb7776ea33788742",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/r1_pro_with_gripper.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/r1_pro_with_gripper.urdf",
+      "sha256": "ca7d160f5ef3c596c41d0052405cfcf1764e6d99a063872fdcff0d9fd800bf47",
+      "bytes": 40549
+    },
+    {
+      "path": "meshes/right_arm_base_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_base_link.STL",
+      "sha256": "10e37eb8794900e5f1c783f6e2c519cf86cdd3375b6b3d3ff29ff88d72e6e4a4",
+      "bytes": 61684
+    },
+    {
+      "path": "meshes/right_arm_base_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_base_link_collision.STL",
+      "sha256": "c82cfc1ded0858f0ab013e5f42a7192b204ee229ef6e4428dba72ed6bb4da1ad",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link1.STL",
+      "sha256": "65c10249e6271bf22719a54cbb40d0d5f7337d673ed76ef2af9ae01253d4cfad",
+      "bytes": 87684
+    },
+    {
+      "path": "meshes/right_arm_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link1_collision.STL",
+      "sha256": "09529c797decea4fbcf21fc2e7a51a3dc2937847af14a1c96a0f0b744939de88",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link2.STL",
+      "sha256": "8f53ee7f71b96473d1007675f5772174542910c79064670a7699ae3c90cd21e2",
+      "bytes": 644784
+    },
+    {
+      "path": "meshes/right_arm_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link2_collision.STL",
+      "sha256": "c66971fbbc65a4d111d8761b0311b5e6328ba6d8735ce9d3ecb70f2580f23ec5",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link3.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link3.STL",
+      "sha256": "16e0c8d09a7a8f2b565da7a25564aaf4b0f303173f0e592e27213a5718c54813",
+      "bytes": 453384
+    },
+    {
+      "path": "meshes/right_arm_link3_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link3_collision.STL",
+      "sha256": "46eee2bbe5e2ea1522b297be089a52fce2b39d8b9c341c6b2eee9ffd503b9cea",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link4.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link4.STL",
+      "sha256": "83f730469354db707f9bfc5bd949b1b47b102cfc699a772651f99532d26ce841",
+      "bytes": 580584
+    },
+    {
+      "path": "meshes/right_arm_link4_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link4_collision.STL",
+      "sha256": "7d80eccc97609adb2ecc83222f9db085cebab3c8e9a4d3c4ac5192f2db0a37fb",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link5.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link5.STL",
+      "sha256": "38a08ac068570a1d53a9bfae9a4228c298c7b559a37d087ab99e88e9e3e3e590",
+      "bytes": 1117484
+    },
+    {
+      "path": "meshes/right_arm_link5_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link5_collision.STL",
+      "sha256": "f33485e396a2611eb5ccf131cfb17ca445735c31fb083a540a6ca7c115d6c4c0",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link6.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link6.STL",
+      "sha256": "296ebc8245afda46ae8ee9a13a6b1161cc881306797da0fd50e53bb4d89c4690",
+      "bytes": 303584
+    },
+    {
+      "path": "meshes/right_arm_link6_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link6_collision.STL",
+      "sha256": "2cfaddc3876995ceab8431056ddd7c73d32d64f7de1c0fa26b59cfce64523d45",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_arm_link7.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link7.STL",
+      "sha256": "1f52ce88e4da57eb0cc688eade103a885ba3662fae65af179aee5f08fc761c69",
+      "bytes": 296484
+    },
+    {
+      "path": "meshes/right_arm_link7_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_arm_link7_collision.STL",
+      "sha256": "cc564ec5f518c2e4e81a0f6535dbf72a6f44541fcdabf16e59ad3860cc57c52b",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_gripper_finger_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_finger_link1.STL",
+      "sha256": "189e318354276aa82beb27e5741f9c980bd592bb53793d8702e29c1ab5a6439b",
+      "bytes": 260584
+    },
+    {
+      "path": "meshes/right_gripper_finger_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_finger_link1_collision.STL",
+      "sha256": "63c5daa52737b5288f817c47662d0284eafe961991de95a5ae7ce3213a55329a",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_gripper_finger_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_finger_link2.STL",
+      "sha256": "c98c36d176ed01017f1a9f6abea2fdc722e0fc894fd21fa9d5d978315aee5b09",
+      "bytes": 260584
+    },
+    {
+      "path": "meshes/right_gripper_finger_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_finger_link2_collision.STL",
+      "sha256": "13877ba3af6707ce9d22759a020ec7f2d2db2062792e743ca76d5e288913c0bf",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_gripper_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_link.STL",
+      "sha256": "52fc27faa43753734a5538ecd4df3773c8e13278d06d19358f44e0dbd25f5d6a",
+      "bytes": 132584
+    },
+    {
+      "path": "meshes/right_gripper_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_gripper_link_collision.STL",
+      "sha256": "87a16ffa4cf2785bb3099a6b8c3ce2fd3de8f08aea3e92489c15b2f469008bbf",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/right_realsense_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_realsense_link.STL",
+      "sha256": "5c007580839d74fe7b4d0d6b5273e2b520679f5f9f0916e9f6c8e25ef4b4d624",
+      "bytes": 653184
+    },
+    {
+      "path": "meshes/right_realsense_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/right_realsense_link_collision.STL",
+      "sha256": "8d3b9650f5994de2305e8d8e40622db6720582fa53b8bc08cb7776ea33788742",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/steer_motor_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link1.STL",
+      "sha256": "c65f641c1cb62e1e7ca3957c08b6ebb411fd914a4908483faf69ecb6520dff34",
+      "bytes": 833884
+    },
+    {
+      "path": "meshes/steer_motor_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link1_collision.STL",
+      "sha256": "e1236c66e9aeb7c8ee4d2c2925850cf6c527965b5480eeac75d675f4df68ded7",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/steer_motor_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link2.STL",
+      "sha256": "b7961835873a3dcbc61e07c77fc88d1cd975ee2f796bfc35990d381218cf67e8",
+      "bytes": 715784
+    },
+    {
+      "path": "meshes/steer_motor_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link2_collision.STL",
+      "sha256": "9cd1d3b8ef8c538dd6ab465f133add45dcc10464b3987b3c94463631c9019e7e",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/steer_motor_link3.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link3.STL",
+      "sha256": "bb93fb5e995b1fec2dd0a57d7108c8c20108cc2d68c3d84d43aba4b30ac0c8fb",
+      "bytes": 728384
+    },
+    {
+      "path": "meshes/steer_motor_link3_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/steer_motor_link3_collision.STL",
+      "sha256": "efcd649a071cbcce12b208bf924ecd8fce49ea4fa439aa36aaa1b11a86eb0bf9",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/torso_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link1.STL",
+      "sha256": "965fe8b4dd127a63387c9b07e452c6e8ca2e192fca2a8be226eb029fbd217ea3",
+      "bytes": 1322184
+    },
+    {
+      "path": "meshes/torso_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link1_collision.STL",
+      "sha256": "a39bfd443f37dc0cf9fda8feb69d65622f45bede93272576d157b826617abf6d",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/torso_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link2.STL",
+      "sha256": "8eb26b30bea7705ec172794796a4115e02209d7fd611c821b49ed1d97ab5c78a",
+      "bytes": 730034
+    },
+    {
+      "path": "meshes/torso_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link2_collision.STL",
+      "sha256": "c42deaccfd43743bb5fa92bfc44cd2e30f12a1008226f4e684638988806cff20",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/torso_link3.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link3.STL",
+      "sha256": "e22d17be05cc4f7bd98da9dbc022ae1c25490c8ff6d0cf069956fd5f2f56aef7",
+      "bytes": 667684
+    },
+    {
+      "path": "meshes/torso_link3_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link3_collision.STL",
+      "sha256": "422005c87a1acc810c677071155bacae20332e2522431df2d0de999cac8edbdd",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/torso_link4.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link4.STL",
+      "sha256": "c5de88ab4e59ee7fc6e277a0a2e9fc822fa7f8d3a80e94eba3d12dcebe339035",
+      "bytes": 2958484
+    },
+    {
+      "path": "meshes/torso_link4_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link4_collision.STL",
+      "sha256": "129b39117f65872f98e517a969ae2ebfb44c4b73357c16330258b769313d04fd",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/torso_link4_old.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link4_old.STL",
+      "sha256": "f86b32dfddf4eaa8f6d3691be2c69b81b518d477c7d9b3df01c2a0bba1b3be34",
+      "bytes": 2899884
+    },
+    {
+      "path": "meshes/torso_link4_old_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/torso_link4_old_collision.STL",
+      "sha256": "0fdbf612eb815d0fff6da50162a27c56f60bca70cf3dd71988631be0a416de05",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/wheel_motor_link1.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link1.STL",
+      "sha256": "f03406e7c0da32c54589f3d239dcc4dd339d2ad806d8fc2b7c5b215093382f98",
+      "bytes": 8684
+    },
+    {
+      "path": "meshes/wheel_motor_link1_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link1_collision.STL",
+      "sha256": "08a58ce9eb51a0dba2e09d5d088cffd9b6c12497acfb62034278f1e10b2713e1",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/wheel_motor_link2.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link2.STL",
+      "sha256": "4304e1616f6d407ab239918b89a9b9b344f0872127e3b44de7091e98364f80f3",
+      "bytes": 8684
+    },
+    {
+      "path": "meshes/wheel_motor_link2_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link2_collision.STL",
+      "sha256": "9d84d7ee0ea2c60741ff8b73b2e573c2498c4de787b9d0322286450b4666721d",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/wheel_motor_link3.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link3.STL",
+      "sha256": "a6463ec6755ade6b4d8ea4885f69b97b9d4423e52721b5e6d870fef818d64b75",
+      "bytes": 8684
+    },
+    {
+      "path": "meshes/wheel_motor_link3_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/wheel_motor_link3_collision.STL",
+      "sha256": "05028c294cd6f6d9133c546861661f6e66e826897632b88b00d3f7436b87ed44",
+      "bytes": 684
+    },
+    {
+      "path": "meshes/zed_link.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/zed_link.STL",
+      "sha256": "b8eb0beeb3bc8612d56af5b8f22a5d1cff7122867dc25e7d69171d63a6e3dc86",
+      "bytes": 405484
+    },
+    {
+      "path": "meshes/zed_link_collision.STL",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/meshes/zed_link_collision.STL",
+      "sha256": "73fa3ed1124f22a58f2f79bd4c3f9b1a8e99389be55173d8328fb50bd2ad18c0",
+      "bytes": 684
+    },
+    {
+      "path": "new_robot.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/new_robot.urdf",
+      "sha256": "b51899c93b14a8af604ce8546208008397335012318860cac1d90f884391cdbb",
+      "bytes": 42337
+    },
+    {
+      "path": "robot.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/robot.urdf",
+      "sha256": "ed0bfa3343c7602fc38883d57d846f16d5decb844d82920918313713593e8681",
+      "bytes": 38983
+    },
+    {
+      "path": "robot_mplib.srdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/robot_mplib.srdf",
+      "sha256": "890ff15f21461f30f6de96f12082baf7ab960a67f6a6d0b684101f5b7dd820f5",
+      "bytes": 56380
+    },
+    {
+      "path": "robot_origin.urdf",
+      "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_pro/robot_origin.urdf",
+      "sha256": "d2e55e56e16093f72919bc3c271bbb2127886b54dae00f9d897c87f197f53624",
+      "bytes": 38687
+    }
+  ]
+}

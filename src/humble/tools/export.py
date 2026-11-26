@@ -37,8 +37,11 @@ def export_episodes(sources,destination):
     with_video=[s for s in signatures if s];streams=with_video[0] if with_video else ()
     if any(s!=streams for s in with_video):raise ValueError('Export videos with the same camera configuration together')
     scene=metadata[0]['scene']
+    robots={m.get('robot','g1') for m in metadata}
+    if len(robots)!=1:raise ValueError('Export different robot embodiments separately')
+    robot_type='galaxea_r1_pro_a2_g1_grippers' if robots=={'r1_pro'} else 'unitree_g1_29dof_dex3_14dof'
     state=LeRobotDataset.create('local/'+scene+'-state-50hz',fps=50,features=features,
-        root=root/'state_50hz',robot_type='unitree_g1_29dof_dex3_14dof',use_videos=False)
+        root=root/'state_50hz',robot_type=robot_type,use_videos=False)
     rgb_keys=['sim_tick','sim_time','observation.state','observation.eef_pose_pelvis','action','action.eef_target_pelvis','phase','action_valid']
     rgb_keys += [k for k in ['observation.hand_position','observation.hand_velocity','action.hand_closure','action.root_twist_world'] if k in features]
     rgb_features={k:features[k] for k in rgb_keys}
@@ -52,7 +55,7 @@ def export_episodes(sources,destination):
             dimensions[name]=shape
     for stream in streams:rgb_features[image_keys[stream]]={'dtype':'video','shape':dimensions[stream],'names':['height','width','channels']}
     video=LeRobotDataset.create('local/'+scene+'-rgb-10hz',fps=10,features=rgb_features,
-        root=root/'rgb_10hz',robot_type='unitree_g1_29dof_dex3_14dof',use_videos=True,vcodec='h264',
+        root=root/'rgb_10hz',robot_type=robot_type,use_videos=True,vcodec='h264',
         image_writer_threads=2,encoder_threads=2,video_backend='pyav') if streams else None
     mapping=[];rgb_episode=0
     try:
@@ -88,7 +91,8 @@ def export_episodes(sources,destination):
         if video is not None:video.finalize()
     provenance={'schema':'humble/paired-lerobot-v3/2','state_fps':50,'rgb_fps':10 if streams else None,
         'mapping':'RGB episode mapping is explicit; RGB frame j maps exactly to state frame 5*j in its corresponding episode',
-        'eef_frame':'current measured pelvis; pose xyz + quaternion wxyz','camera_keys':[image_keys[n] for n in streams],
+        'robot':metadata[0].get('robot','g1'),'root_body':metadata[0].get('root_body','robot/pelvis'),
+        'eef_frame':'current measured '+metadata[0].get('root_body','robot/pelvis')+'; pose xyz + quaternion wxyz','camera_keys':[image_keys[n] for n in streams],
         'policy_observation_allowlist':['observation.state','observation.hand_position','observation.hand_velocity','observation.eef_pose_pelvis','observation.images.head','task'],
         'third_person_is_policy_input':False,'privileged_columns_are_policy_inputs':False,'episodes':mapping}
     (root/'alignment.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n')
@@ -107,6 +111,7 @@ def export_scene(root,*,include_failures=False):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--dataset-id',default='teleop_v1');p.add_argument('--scene');p.add_argument('--source',choices=['teleop','scripted_expert'],default='teleop')
+    p.add_argument('--robot',choices=['g1','r1_pro'],default='g1')
     p.add_argument('--include-failures',action='store_true');p.add_argument('--episode',type=Path);p.add_argument('--status-file',type=Path);args=p.parse_args()
     status=args.status_file
     if status:status.write_text(json.dumps({'status':'exporting'})+'\n')
@@ -115,7 +120,9 @@ def main():
         else:
             if not args.scene:raise ValueError('--scene is required for a collection export')
             if '/' in args.dataset_id or args.dataset_id.startswith('.'):raise ValueError('Invalid dataset id')
-            root=WorkspacePaths.discover().dataset/args.source/args.dataset_id/args.scene;result=export_scene(root,include_failures=args.include_failures)
+            root=WorkspacePaths.discover().dataset/args.source/args.dataset_id
+            if args.robot!='g1':root=root/args.robot
+            result=export_scene(root/args.scene,include_failures=args.include_failures)
         if status:status.write_text(json.dumps({'status':'complete','format':'LeRobot v3.0','episodes':len(result['episodes']),'path':'lerobot_v3'},indent=2)+'\n')
     except BaseException as exc:
         if status:status.write_text(json.dumps({'status':'error','message':str(exc),'raw_preserved':True},indent=2)+'\n')

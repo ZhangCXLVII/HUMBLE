@@ -6,7 +6,7 @@ import sys
 import hashlib
 import numpy as np
 import mujoco
-from humble.envs.controllers.geometry import relative
+from humble.envs.motion.pose import relative
 from humble.envs.state import root_pose, eef_world, object_states, contacts, CONTACT_NAMES
 from humble.benchmark.registry import PHASES
 
@@ -40,15 +40,15 @@ class EpisodeRecorder:
         actual_local=np.stack([relative(root,p) for p in actual]);target_local=high.eef_pelvis.copy()
         # The high-level interface stored for learning uses pelvis-relative EEFs.
         # World root is a command/label; it is not an observation input.
-        state=e.robot.state(e.data)
-        root_velocity=np.empty(6);mujoco.mj_objectVelocity(e.model,e.data,mujoco.mjtObj.mjOBJ_XBODY,e.model.body('robot/pelvis').id,root_velocity,0)
+        state=e.robot.state(e.data);n=e.robot.body_dof
+        root_velocity=np.empty(6);mujoco.mj_objectVelocity(e.model,e.data,mujoco.mjtObj.mjOBJ_XBODY,e.model.body(e.robot.root_body_name).id,root_velocity,0)
         row={
             'sim_tick':np.int64(k),'sim_time':np.float64(e.data.time),
             'timestamp':np.float64(k*.02),
-            'observation.state':np.r_[state[7:36],state[42:]].astype(np.float32),
-            'privileged.root_pose':root,'privileged.joint_position':state[7:36].copy(),
-            'privileged.root_velocity_world':np.r_[root_velocity[3:],root_velocity[:3]],'privileged.joint_velocity':state[42:].copy(),
-            'privileged.robot_qvel':state[36:].copy(),
+            'observation.state':np.r_[state[7:7+n],state[13+n:]].astype(np.float32),
+            'privileged.root_pose':root,'privileged.joint_position':state[7:7+n].copy(),
+            'privileged.root_velocity_world':np.r_[root_velocity[3:],root_velocity[:3]],'privileged.joint_velocity':state[13+n:].copy(),
+            'privileged.robot_qvel':state[7+n:].copy(),
             'privileged.object_pose':objects,'privileged.object_velocity':velocities,
             'privileged.target_pose':e.goal().astype(np.float64),
             'observation.eef_pose_pelvis':actual_local,
@@ -64,6 +64,11 @@ class EpisodeRecorder:
             'done':np.bool_(expert.done),'success':np.bool_(getattr(expert,'success',expert.phase=='success')),
             'action_valid':np.bool_(action_valid),'rgb_frame_index':np.int64(k//5 if self.renderer is not None else -1),'rgb_timestamp':np.float64((k//5)/10 if self.renderer is not None else -1.),
         }
+        if e.robot.kind!='g1':
+            row['observation.eef_pose_root']=actual_local.copy()
+            row['action.eef_target_root']=target_local.copy()
+            row['debug.joint_target']=np.asarray(sys0_target).copy()
+            row['debug.joint_command']=np.asarray(sys0_action).copy()
         if self.include_world_eef:
             row['debug.eef_pose_world']=actual.copy()
             row['debug.eef_target_world']=high.world_targets(root)[1]
@@ -103,30 +108,34 @@ class EpisodeRecorder:
         np.savez_compressed(self.directory/'raw.npz',**arrays)
         np.savez_compressed(self.directory/'model_overrides.npz',body_pos=self.body_pos,body_quat=self.body_quat)
         e=self.env
-        m={'schema':'humble/raw/3','scene':e.scene,'seed':self.seed,'success':bool(getattr(expert,'success',expert.phase=='success')),
+        m={'schema':'humble/raw/3','scene':e.scene,'robot':e.robot.kind,'root_body':e.robot.root_body_name,'seed':self.seed,'success':bool(getattr(expert,'success',expert.phase=='success')),
            'failure':expert.failure,'frames':len(self.rows),'control_hz':50,'rgb_hz':10,'rgb_frames':self.rgb_count,
-           'config':e.config,'events':expert.events,'phases':list(self.phase_names),'contact_names':list(CONTACT_NAMES),
+           'config':e.config,'events':expert.events,'phases':list(self.phase_names),'contact_names':list(CONTACT_NAMES) if e.robot.kind=='g1' else ['left_gripper_object','right_gripper_object','base_ground','unused','object_ground','object_target'],
            'start_sim_time':self.start_sim_time,'video_streams':{name:{'fps':10,'width':640,'height':480,'frames':self.rgb_count,'file':name+'.mp4'} for name in self.streams},
            'recording_mode':getattr(expert,'mode','scripted_expert'),
            'joint_names':e.robot.meta['joint_names'],'object_names':self.object_names,
            'pose_convention':'xyz, quaternion wxyz; SI units',
-           'eef_frame':'current measured pelvis; actual and target use the same pelvis at the same sim tick',
+           'eef_frame':'current measured '+e.robot.root_body_name+'; actual and target share this root at the same tick; eef_*_pelvis columns are legacy aliases of eef_*_root',
            'action_layout':'root world xyz+quat_wxyz (7), left target in current pelvis (7), right target in current pelvis (7)',
-           'velocity_convention':'robot_qvel is native MuJoCo; object_velocity is world linear then angular at body origin',
+           'velocity_convention':('robot_qvel is native MuJoCo' if e.robot.kind=='g1' else 'robot_qvel is root world linear[3], angular[3], 18 joint velocities')+'; object_velocity is world linear then angular at body origin',
            'timing':'pre-step state and the command applied during the following 20 ms; terminal row has action_valid=false',
            'privileged_fields_are_policy_inputs':False,'mujoco':mujoco.__version__,
-           'weight_sha256':hashlib.sha256((e.paths.weights/'policy.onnx').read_bytes()).hexdigest(),
-           'model_build_id':json.loads((e.paths.scenes/e.scene/'manifest.json').read_text())['build_id'],
-           'camera':json.loads((e.paths.scenes/e.scene/'manifest.json').read_text())['camera'],
-           'interaction':json.loads((e.paths.scenes/e.scene/'manifest.json').read_text())['interaction'],
+           'weight_sha256':hashlib.sha256((e.paths.weights/'policy.onnx').read_bytes()).hexdigest() if e.robot.kind=='g1' else None,
+           'model_build_id':json.loads((e.paths.scene_directory(e.scene,e.robot.kind)/'manifest.json').read_text())['build_id'],
+           'camera':json.loads((e.paths.scene_directory(e.scene,e.robot.kind)/'manifest.json').read_text())['camera'],
+           'interaction':json.loads((e.paths.scene_directory(e.scene,e.robot.kind)/'manifest.json').read_text())['interaction'],
            'palm_axes':{'x':'towards fingertips','y':'completes right-handed frame','z':'outward palm contact normal'},
            'interaction_axes':{'x':'cart forward for pushing; box downward for carrying','z':'required palm normal, pointing into the contacted object'},
            'interaction_sites':[e.model.site(s).name for s in expert.sites],
            'hands':e.hands.settings if e.hands.enabled else None,
            'hand_joint_names':[e.model.joint(j).name for j in e.hands.joints] if e.hands.enabled else [],
            'grasp_contact_offsets':expert.interaction.contact_offsets.tolist() if hasattr(expert,'interaction') else None,
-           'body_controller_dof':29,'hand_controller_dof':14 if e.hands.enabled else 0,
+           'body_controller_dof':e.robot.body_dof,'hand_controller_dof':len(e.hands.joints) if e.hands.enabled else 0,
+           'hand_dof_per_side':len(e.hands.joints)//2 if e.hands.enabled else 0,'controller':e.robot.controller_name,
            'brake_control':'passive handle position -> continuous wheel resisting friction/damping; no expert brake switch',
            'metrics':e.metrics()}
+        if e.robot.kind!='g1':
+            m['palm_axes']={'x':'jaw opening direction','y':'completes right-handed frame','z':'gripper approach direction'}
+            m['legacy_debug_aliases']='debug.sys0_* alias native joint servo commands for schema compatibility; no RealMimic policy is used by R1 Pro'
         (self.directory/'episode.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
         return m

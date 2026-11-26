@@ -3,14 +3,19 @@ import time
 import tomllib
 import numpy as np
 from humble.envs.contracts import RootEEFReference
-from humble.envs.controllers.geometry import pose, matrix, compose, relative, rotation_quat, yaw_quat, yaw_of, interpolate, orientation_error
+from humble.envs.motion.pose import pose, matrix, compose, relative, rotation_quat, yaw_quat, yaw_of, interpolate, orientation_error
 from humble.envs.state import root_pose, eef_world
-from humble.envs.controllers.trajectory import pose_errors
+from humble.envs.motion.trajectory import pose_errors
 from humble.benchmark.registry import registered_task
 
 class TaskSpaceTeleop:
     def __init__(self,env,settings=None,task=None):
         self.env=env;self.settings=settings or tomllib.loads((env.paths.teleop_config).read_text())
+        self.settings=dict(self.settings)
+        if getattr(env.robot,'kind','g1')=='r1_pro':
+            for key in ['body_speed_mps','body_yaw_speed_radps']:self.settings[key]=env.robot.settings[key]
+            self.settings['pelvis_min_height_m']=env.robot.settings['root_min_height_m']
+            self.settings['pelvis_max_height_m']=env.robot.settings['root_max_height_m']
         self.task=task or registered_task(env);self.phase_names=self.task.phases
         self.mode='keyboard_mouse_teleop';self.phase='idle';self.failure=None;self.done=False;self.events=[]
         self.active=0;self.interaction_index=0;self.bimanual=False;self.shift=False;self.follow_pelvis=True

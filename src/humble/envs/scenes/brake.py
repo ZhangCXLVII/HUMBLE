@@ -1,6 +1,6 @@
 """Spring-handle dead-man wheel brake, with smooth resisting friction/damping."""
 import numpy as np
-from humble.envs.controllers.geometry import smoothstep
+from humble.envs.motion.pose import smoothstep
 
 class DeadManBrake:
     def __init__(self,model,data,config):

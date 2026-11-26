@@ -9,7 +9,6 @@ from mujoco.studio.dear_imgui import dear_imgui as ig
 from humble.envs.paths import WorkspacePaths
 from humble.envs.scenes import SCENES, build_scene, load_config
 from humble.envs.env import TaskEnv
-from humble.envs.controllers import FrozenRealMimic
 
 
 @dataclass(frozen=True)
@@ -31,17 +30,19 @@ class SceneStatus(messages.Snapshot):
 
 
 class SceneSim(step_control.StepControl):
-    def __init__(self,scene,paths):
+    def __init__(self,scene,paths,robot="g1"):
         super().__init__()
         self.scene=scene;self.paths=paths
-        self.tracker=FrozenRealMimic(paths)
+        self.robot_kind=robot;self.tracker=None
         self.env=None;self.next_tick=time.monotonic();self.last_report=0.0;self.last_speed=100.0
         self.manual_closure=0.
 
     @messages.handler(priority=0)
     def _on_post_model(self,event:messages.PostModelEvent):
         super()._on_post_model(event)
-        self.env=TaskEnv(self.scene,paths=self.paths,model=event.model,data=event.data)
+        self.env=TaskEnv(self.scene,paths=self.paths,model=event.model,data=event.data,robot=self.robot_kind)
+        from humble.envs.robots.registry import control_components
+        self.tracker,self.adapter=control_components(self.env)
         self.tracker.reset(self.env.robot.state(self.env.data))
         self.manual_closure=0.
         self.next_tick=time.monotonic()
@@ -62,7 +63,7 @@ class SceneSim(step_control.StepControl):
     def on_command(self,event:SceneCommand):
         if event.kind=="scene":
             self.scene=event.value
-            self.handle.dispatch(messages.LoadModelEvent(path=str(build_scene(self.scene,self.paths))))
+            self.handle.dispatch(messages.LoadModelEvent(path=str(build_scene(self.scene,self.paths,robot=self.robot_kind))))
         elif event.kind=="reset" and self.env is not None:
             self.env.reset();self.tracker.reset(self.env.robot.state(self.env.data));self.next_tick=time.monotonic()
             self.manual_closure=0.
@@ -97,8 +98,8 @@ class SceneSim(step_control.StepControl):
 
 
 class ScenePanel(plugin.ViewerPlugin):
-    def __init__(self,paths):
-        self.paths=paths;self.status=None;self.collisions=False
+    def __init__(self,paths,robot='g1'):
+        self.paths=paths;self.robot_kind=robot;self.status=None;self.collisions=False
         self.frames=False;self.contacts=False;self.closure=0.
         self.names=[load_config(s,paths)["name"] for s in SCENES]
 
@@ -120,8 +121,8 @@ class ScenePanel(plugin.ViewerPlugin):
         ig.SetNextWindowSize(ig.Vec2(405,575),ig.Cond.FirstUseEver)
         expanded,_=ig.Begin("Humanoid interaction inspector")
         if expanded:
-            ig.Text("Sys2 + Sys0 | MuJoCo 4.0.1")
-            ig.Text("G1 body 29D (frozen Sys0) + Dex3 14D")
+            ig.Text("HUMBLE | MuJoCo 4.0.1")
+            ig.Text("G1 body 29D (frozen Sys0) + Dex3 14D" if self.robot_kind=='g1' else "R1 Pro: torso 4D + arms 14D + parallel grippers")
             ig.Separator()
             if self.status:
                 s=self.status
@@ -173,9 +174,9 @@ class ScenePanel(plugin.ViewerPlugin):
         ig.End()
 
 
-def view(scene="cart_brake_straight",port=8080,open_browser=False,paths=None):
+def view(scene="cart_brake_straight",port=8080,open_browser=False,paths=None,robot='g1'):
     paths=paths or WorkspacePaths.discover()
-    scene_path=build_scene(scene,paths)
+    scene_path=build_scene(scene,paths,robot=robot)
     bind=web_server.bind_public_socket
     web_server.bind_public_socket=lambda host,port=0:bind("127.0.0.1",port)
     settings=paths.runtime/"config/scenes.ini";settings.parent.mkdir(parents=True,exist_ok=True)
@@ -186,4 +187,4 @@ def view(scene="cart_brake_straight",port=8080,open_browser=False,paths=None):
     config=viewer_protocol.ViewerConfig(title="HUMBLE - task scenes",gfx="web",http_port=port,open_browser=open_browser)
     print(f"Scene {scene}: http://localhost:{port}/",flush=True)
     launch_web.run(config,model_path=str(scene_path),plugins=[app.App(app.Config(show_options=False,show_inspector=False)),
-        SceneSim(scene,paths),sim_history.SimHistory(),ScenePanel(paths)])
+        SceneSim(scene,paths,robot=robot),sim_history.SimHistory(),ScenePanel(paths,robot=robot)])

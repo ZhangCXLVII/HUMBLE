@@ -83,11 +83,13 @@ def main():
         return 0
     env = os.environ.copy()
     roots = {'HOME': workspace, 'REPO_ROOT': repo, 'RUNTIME_ROOT': runtime,
-             'ASSETS_ROOT': Path(setting('ASSETS_ROOT', workspace / 'Assets')).resolve(),
+             'ASSETS_ROOT': Path(setting('ASSETS_ROOT', repo / 'assets')).resolve(),
              'DATASET_ROOT': Path(setting('DATASET_ROOT', workspace / 'Dataset')).resolve(),
              'CKPT_ROOT': Path(setting('CKPT_ROOT', workspace / 'CKPT')).resolve()}
-    if any(p == repo or p.is_relative_to(repo) for k, p in roots.items() if k.endswith('_ROOT') and k != 'REPO_ROOT'):
-        raise SystemExit('Assets, datasets, checkpoints and runtime must be outside the source repository.')
+    if roots['ASSETS_ROOT']==repo or (roots['ASSETS_ROOT'].is_relative_to(repo) and roots['ASSETS_ROOT']!=repo/'assets'):
+        raise SystemExit('In-repository assets must use HUMBLE/assets.')
+    if any(p == repo or p.is_relative_to(repo) for k, p in roots.items() if k in ['DATASET_ROOT','CKPT_ROOT','RUNTIME_ROOT']):
+        raise SystemExit('Datasets, checkpoints and runtime must be outside the source repository.')
     for name, value in roots.items():
         env['HUMBLE_' + name] = str(value)
     for name, value in {'UV_CACHE_DIR': runtime / 'cache/uv', 'UV_PYTHON_INSTALL_DIR': runtime / 'python',

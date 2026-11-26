@@ -1,6 +1,6 @@
 """Short, feedback-retargeted SE(3) segments, never a fixed full-task trajectory."""
 import numpy as np
-from humble.envs.controllers.geometry import interpolate, smoothstep, orientation_error
+from humble.envs.motion.pose import interpolate, smoothstep, orientation_error
 
 
 class PoseSegment:

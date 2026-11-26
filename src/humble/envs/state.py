@@ -1,8 +1,8 @@
 """Privileged extraction for the expert and archive, never a visual-policy input."""
 import numpy as np
 import mujoco
-from humble.envs.controllers.geometry import pose, relative
-from humble.envs.controllers.kinematics import quaternion_of_site
+from humble.envs.motion.pose import pose, relative
+from humble.envs.motion.pose import quaternion_of_site
 
 
 CONTACT_NAMES=('left_hand_object','right_hand_object','left_foot_ground','right_foot_ground','object_ground','object_target')
@@ -30,12 +30,13 @@ def contacts(env):
         na,nb=m.geom(a).name,m.geom(b).name;indices=[]
         for side,n in [('left',0),('right',1)]:
             if cart:
-                def hand_geom(n):return n=='robot/'+side+'_hand_collision' or n.startswith('dex3/'+side+'_hand_') or n=='dex3/'+side+'/palm_collision'
+                def hand_geom(n):return n=='robot/'+side+'_hand_collision' or n.startswith('dex3/'+side+'_hand_') or n=='dex3/'+side+'/palm_collision' or n.startswith('r1/'+side+'_gripper')
                 hand_object=(hand_geom(na) and nb=='cart/red_push_grip') or (hand_geom(nb) and na=='cart/red_push_grip')
             else:
-                hand_object=((na=='robot/'+side+'_hand_collision' or na.startswith('dex3/'+side)) and bb in obj) or ((nb=='robot/'+side+'_hand_collision' or nb.startswith('dex3/'+side)) and ba in obj)
+                hand_object=((na=='robot/'+side+'_hand_collision' or na.startswith('dex3/'+side) or na.startswith('r1/'+side+'_gripper')) and bb in obj) or ((nb=='robot/'+side+'_hand_collision' or nb.startswith('dex3/'+side) or nb.startswith('r1/'+side+'_gripper')) and ba in obj)
             if hand_object:indices.append(n)
             if (side+'_foot' in na and bb==0) or (side+'_foot' in nb and ba==0):indices.append(n+2)
+        if getattr(env.robot,'kind','g1')=='r1_pro' and ((na.startswith('r1/wheel_motor') and bb==0) or (nb.startswith('r1/wheel_motor') and ba==0)):indices.append(2)
         if (ba in obj and bb==0) or (bb in obj and ba==0):indices.append(4)
         if (ba in obj and bb==target) or (bb in obj and ba==target):indices.append(5)
         if indices:

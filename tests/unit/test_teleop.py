@@ -5,8 +5,8 @@ from unittest.mock import Mock
 import numpy as np
 from humble.envs.env import TaskEnv
 from humble.tools.teleop.controller import TaskSpaceTeleop
-from humble.envs.controllers.geometry import relative,compose,pose,rotation_quat
-from humble.envs.controllers.trajectory import pose_errors
+from humble.envs.motion.pose import relative,compose,pose,rotation_quat
+from humble.envs.motion.trajectory import pose_errors
 
 class TeleopTest(unittest.TestCase):
     def setUp(self):self.env=TaskEnv('cart_brake_straight');self.c=TaskSpaceTeleop(self.env)
@@ -41,7 +41,7 @@ class TeleopTest(unittest.TestCase):
         self.c.select(1);self.c.set_hand(True);np.testing.assert_array_equal(self.c.hand_closure,[1,1])
         self.c.bimanual=True;self.c.set_hand(False);np.testing.assert_array_equal(self.c.hand_closure,[0,0])
     def test_slerp_handles_scaled_and_opposite_quaternion_signs(self):
-        from humble.envs.controllers.geometry import interpolate,yaw_quat,orientation_error
+        from humble.envs.motion.pose import interpolate,yaw_quat,orientation_error
         a=np.r_[np.zeros(3),2*yaw_quat(0.)];b=np.r_[np.ones(3),-3*yaw_quat(np.pi/2)]
         mid=interpolate(a,b,.5)
         np.testing.assert_allclose(mid[:3],[.5,.5,.5],atol=1e-10)

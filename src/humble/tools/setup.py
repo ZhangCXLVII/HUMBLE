@@ -1,4 +1,4 @@
-"""Install pinned resources and optional data tools outside the source checkout."""
+"""Prepare local assets and optional isolated data tools using existing manifests."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -101,7 +101,7 @@ def download(entry, destination):
 
 
 def extract_assets(archive, destination):
-    """Only regular files/directories under Assets are accepted from a bundle."""
+    """Only regular files/directories under assets are accepted from a bundle."""
     destination = Path(destination).resolve();destination.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, "r:gz") as bundle:
         for member in bundle.getmembers():
@@ -111,9 +111,12 @@ def extract_assets(archive, destination):
         bundle.extractall(destination, filter="data")
 
 
-def install(*, video=True, data=False, asset_bundle=None, paths=None):
+def install(*, video=True, data=False, asset_bundle=None, paths=None, robot="g1"):
     paths = paths or WorkspacePaths.discover()
-    manifest = json.loads((paths.configs / "resources.json").read_text())
+    if robot == 'r1_pro':
+        install_r1_pro(paths,video=video,data=data)
+        return
+    manifest = json.loads(paths.robot_resources('g1').read_text())
     ready = all((paths.assets / e["path"]).is_file() and sha256(paths.assets / e["path"]) == e["sha256"]
                 for e in manifest["prepared_files"])
     if not ready:
@@ -144,26 +147,52 @@ def install(*, video=True, data=False, asset_bundle=None, paths=None):
     print("HUMBLE is ready. Next: python run.py teleop --task cart_fixed --open")
 
 
-def doctor(*, smoke=False, paths=None):
+def install_r1_pro(paths, *, video=True, data=False):
+    manifest=json.loads(paths.robot_resources('r1_pro').read_text())
+    destination=paths.assets/'robots/galaxea_r1_pro/upstream'
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results=list(pool.map(lambda entry:download(entry,destination/entry['path']),manifest['files']))
+    (destination/'SOURCE.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    # Task objects are shared with G1, but no G1 policy/weights are required.
+    if not (paths.cart/'geometry.json').exists():
+        shared=json.loads(paths.robot_resources('g1').read_text())['asset_bundle']
+        archive=download(shared,paths.runtime/'cache/downloads'/shared['file'])
+        extract_assets(archive,paths.assets)
+    if video:ensure_profile('video',paths)
+    if data:ensure_profile('lerobot',paths)
+    from humble.envs.scenes import SCENES,build_scene
+    for task in SCENES:build_scene(task,paths,robot='r1_pro')
+    print('R1 Pro is ready. Next: python run.py teleop --robot r1_pro --task cart_fixed --port 8083 --open')
+
+
+def doctor(*, smoke=False, paths=None, robot="g1"):
     import importlib.metadata
     paths = paths or WorkspacePaths.discover()
     result = {"version": "0.1.0", "python": sys.version.split()[0],
               "packages": {name: importlib.metadata.version(name) for name in
                            ["mujoco", "numpy", "onnxruntime", "gymnasium"]},
               "paths": {name: str(getattr(paths, name)) for name in ["repo", "assets", "dataset", "ckpt", "runtime"]}}
-    manifest = json.loads((paths.configs / "resources.json").read_text())
-    entries = [(paths.assets / e["path"], e) for e in manifest["prepared_files"]]
-    entries += [(paths.resource_root(e["root"]) / e["path"], e) for e in manifest["resources"]]
+    result['robot']=robot
+    manifest = json.loads(paths.robot_resources(robot).read_text())
+    if robot=='r1_pro':
+        entries=[(paths.assets/'robots/galaxea_r1_pro/upstream'/e['path'],e) for e in manifest['files']]
+    else:
+        entries = [(paths.assets / e["path"], e) for e in manifest["prepared_files"]]
+        entries += [(paths.resource_root(e["root"]) / e["path"], e) for e in manifest["resources"]]
     result["resources_valid"] = all(p.is_file() and sha256(p) == e["sha256"] for p, e in entries)
-    from humble.envs.controllers import realmimic
-    result["frozen_controller_valid"] = sha256(realmimic.__file__) == manifest["frozen_controller_sha256"]
+    if robot=='g1':
+        from humble.envs.robots.g1 import realmimic
+        result["frozen_controller_valid"] = sha256(realmimic.__file__) == manifest["frozen_controller_sha256"]
+    else:
+        result['frozen_controller_valid']=None
+        result['controller']='coupled SE(3) IK + joint servos (no RealMimic)'
     if smoke and result["resources_valid"]:
         from humble.envs.env import TaskEnv
-        from humble.envs.controllers import FrozenRealMimic
+        from humble.envs.robots.registry import control_components
         from humble.benchmark.tasks import TASKS
         scenes = []
         for task in TASKS:
-            env = TaskEnv(task, paths=paths);tracker = FrozenRealMimic(paths)
+            env = TaskEnv(task, paths=paths,robot=robot);tracker,_ = control_components(env)
             tracker.reset(env.robot.state(env.data));minimum = 10.
             for _ in range(100):
                 state = env.robot.state(env.data)
@@ -173,5 +202,5 @@ def doctor(*, smoke=False, paths=None):
             scenes.append({"task": task, "sim_seconds": 2., "min_pelvis_height": minimum,
                            "actuators": int(env.model.nu), "passed": minimum > .65})
         result["smoke"] = scenes
-    result["ok"] = result["resources_valid"] and result["frozen_controller_valid"] and all(s["passed"] for s in result.get("smoke", []))
+    result["ok"] = result["resources_valid"] and (robot=='r1_pro' or result["frozen_controller_valid"]) and all(s["passed"] for s in result.get("smoke", []))
     return result

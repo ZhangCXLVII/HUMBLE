@@ -1,0 +1,312 @@
+{
+  "version": "0.1.0",
+  "asset_bundle": {
+    "file": "humble-assets-v0.1.0.tar.gz",
+    "url": "https://github.com/ZhangCXLVII/HUMBLE/releases/download/v0.1.0/humble-assets-v0.1.0.tar.gz",
+    "sha256": "655b61c73d1ffb8de7ef5ea6c60b8336ddb048bc53155c51b9360745cc9e8dbe",
+    "bytes": 11379569
+  },
+  "prepared_files": [
+    {
+      "path": "RESOURCE_LICENSES.txt",
+      "sha256": "eed9d83453fcb230acdceeca25f794a88771e1b942e0b936d2ec635418a63769",
+      "bytes": 16895
+    },
+    {
+      "path": "objects/shopping_cart/tevy_v1/SOURCE.json",
+      "sha256": "4142be54e76df1b5f445d52e3c9433f295d192ce0d91540fc3032fc243d4e10b",
+      "bytes": 388
+    },
+    {
+      "path": "objects/shopping_cart/tevy_v1/geometry.json",
+      "sha256": "eb238f3ab936c82ea5301dd7ce47e4a0e093f557f2cbf2f4bf90f87b8ac09348",
+      "bytes": 309553
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/LICENSE",
+      "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+      "bytes": 1558
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_index_0_link.STL",
+      "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_index_1_link.STL",
+      "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_middle_0_link.STL",
+      "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_middle_1_link.STL",
+      "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_palm_link.STL",
+      "sha256": "23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004",
+      "bytes": 2140184
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_0_link.STL",
+      "sha256": "a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0",
+      "bytes": 8884
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_1_link.STL",
+      "sha256": "445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_2_link.STL",
+      "sha256": "3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_index_0_link.STL",
+      "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_index_1_link.STL",
+      "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_middle_0_link.STL",
+      "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_middle_1_link.STL",
+      "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_palm_link.STL",
+      "sha256": "86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9",
+      "bytes": 2140184
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_0_link.STL",
+      "sha256": "544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83",
+      "bytes": 8884
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_1_link.STL",
+      "sha256": "0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6",
+      "bytes": 475984
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_2_link.STL",
+      "sha256": "3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45",
+      "bytes": 1521784
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/official-g1-with-dex3.xml",
+      "sha256": "77c98e7d34e428c6cdbd1e0d665e989cbc43bf17abb8a7c048494b4bc51ead88",
+      "bytes": 38249
+    },
+    {
+      "path": "robots/unitree_g1/dex3_1/provenance.json",
+      "sha256": "f8cb23e5399b59e4578bc0e20d801e54ea49062ff64c4b624475d379e757370d",
+      "bytes": 7762
+    },
+    {
+      "path": "robots/unitree_g1/mujoco4/PROVENANCE.json",
+      "sha256": "125fa995f8af0cbd0993038c13e5adf628eb778e988c02517b757985eb330d8a",
+      "bytes": 1479
+    },
+    {
+      "path": "robots/unitree_g1/mujoco4/g1.xml",
+      "sha256": "c26e1e4bfdb60939a7b65b2283f09f2e6d6f09d7ff203ac27ec1cb0a5e380a29",
+      "bytes": 14027440
+    }
+  ],
+  "resources": [
+    {
+      "root": "ckpt",
+      "path": "realmimic/g1_86k/policy.onnx",
+      "url": "https://huggingface.co/kevinhenryz/realmimic/resolve/56322aa74f744a462ae416e03140f220e11a4865/web/policy.onnx",
+      "sha256": "6128231c008e377b85a641d6683046c549518a54b1bcd774c76f1073a29f7c0c",
+      "bytes": 17713431,
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "root": "ckpt",
+      "path": "realmimic/g1_86k/meta.json",
+      "url": "https://huggingface.co/kevinhenryz/realmimic/resolve/56322aa74f744a462ae416e03140f220e11a4865/web/meta.json",
+      "sha256": "91831c9eec12c37442afeb93e8ff7f90c112e6bd7ed331796239ab00b3d11e96",
+      "bytes": 3135,
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "root": "ckpt",
+      "path": "realmimic/g1_86k/MODEL_CARD.md",
+      "url": "https://huggingface.co/kevinhenryz/realmimic/resolve/56322aa74f744a462ae416e03140f220e11a4865/README.md",
+      "sha256": "c29d8721bae5dee34977c7a2485436955dcd15faa1d9f38bc3d0443bd96cbc11",
+      "bytes": 8444,
+      "license": "CC-BY-NC-4.0"
+    }
+  ],
+  "frozen_controller_sha256": "e124919fac7ae3ce6e1fc6d416f12cdd069d615275f43a73a5d6e1bcbbb179fb",
+  "source_revision": "61f2973f6426255a8c844d6ca0c894eff4d8f45c",
+  "gripper": {
+    "repository": "https://github.com/unitreerobotics/unitree_ros",
+    "revision": "157ff950351e5f535e03c5d85a16b7d594b3dbcc",
+    "resources": [
+      {
+        "path": "robots/unitree_g1/dex3_1/official-g1-with-dex3.xml",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand_rev_1_0.xml",
+        "sha256": "77c98e7d34e428c6cdbd1e0d665e989cbc43bf17abb8a7c048494b4bc51ead88",
+        "bytes": 38249,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/LICENSE",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/LICENSE",
+        "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+        "bytes": 1558,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_palm_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_palm_link.STL",
+        "sha256": "23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004",
+        "bytes": 2140184,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_thumb_0_link.STL",
+        "sha256": "a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0",
+        "bytes": 8884,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_thumb_1_link.STL",
+        "sha256": "445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_thumb_2_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_thumb_2_link.STL",
+        "sha256": "3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_middle_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_middle_0_link.STL",
+        "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_middle_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_middle_1_link.STL",
+        "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_index_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_index_0_link.STL",
+        "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/left_hand_index_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/left_hand_index_1_link.STL",
+        "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_palm_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_palm_link.STL",
+        "sha256": "86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9",
+        "bytes": 2140184,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_thumb_0_link.STL",
+        "sha256": "544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83",
+        "bytes": 8884,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_thumb_1_link.STL",
+        "sha256": "0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_thumb_2_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_thumb_2_link.STL",
+        "sha256": "3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_middle_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_middle_0_link.STL",
+        "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_middle_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_middle_1_link.STL",
+        "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_index_0_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_index_0_link.STL",
+        "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+        "bytes": 475984,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      },
+      {
+        "path": "robots/unitree_g1/dex3_1/meshes/right_hand_index_1_link.STL",
+        "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/meshes/right_hand_index_1_link.STL",
+        "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+        "bytes": 1521784,
+        "license": "BSD-3-Clause",
+        "root": "assets"
+      }
+    ]
+  },
+  "controller_implementation_sha256": "b378a90ab7369d4b142fddcac4fb9b85be131de586ab76163a171150e54a5e12",
+  "original_controller_source_sha256": "1d0bb174d07eb42bf278b3427b79a0e819a1ad9438310c0702d751b37b8cfd7c",
+  "controller_implementation_format": "python-3.12-ast"
+}

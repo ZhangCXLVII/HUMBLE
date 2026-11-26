@@ -29,6 +29,14 @@ frozen policy weights retain the licenses specified in resource manifests.
 RealMimic policy weights: CC BY-NC 4.0; not covered by the HUMBLE MIT license.
 Shopping cart assets by tevy: CC0 1.0.
 
+Galaxea R1 Pro robot descriptions, meshes and IK configuration files:
+OpenGalaxea/GalaxeaManipSim, revision abe7f5161eeaa150e6eaffdf443af5df7f23f356,
+https://github.com/OpenGalaxea/GalaxeaManipSim, Apache License 2.0.
+Original model resources and their license are downloaded outside the code
+checkout; checksums and revision are recorded in r1_pro-resources.json.
+HUMBLE's MuJoCo conversion restores chassis joints fixed by the upstream
+manipulation simulator and adds native actuators, contact and EEF frames.
+
 Agentic Humanoid
 Added task scene and layout code: Apache-2.0.
 Shopping cart source: tevy Wire Shopping Trolley v1, CC0-1.0.

@@ -9,7 +9,7 @@ from mujoco.studio.web import web_server
 from mujoco.studio.dear_imgui import dear_imgui as ig
 from humble.envs.paths import WorkspacePaths
 
-from humble.envs.controllers.geometry import compose
+from humble.envs.motion.pose import compose
 
 
 @dataclass(frozen=True)
@@ -31,12 +31,13 @@ class ReplayStatus(messages.Snapshot):
     fk_error:float
 
 
-def catalog(paths,dataset_id,source='scripted_expert'):
+def catalog(paths,dataset_id,source='scripted_expert',robot=None):
     items=[]
     base=paths.dataset/source/dataset_id
-    files=list(base.glob('*/attempts/*/episode.json'))+list(base.glob('*/episodes/*/episode.json'))
+    files=list(base.rglob('attempts/*/episode.json'))+list(base.rglob('episodes/*/episode.json'))
     for file in sorted(files):
         metadata=json.loads(file.read_text())
+        if robot and metadata.get('robot','g1')!=robot:continue
         if (file.parent/'raw.npz').exists() and metadata.get('model_snapshot'):
             items.append((file.parent,metadata))
     if not items:raise FileNotFoundError('No recorded episodes to replay')
@@ -67,7 +68,7 @@ class ReplaySim(step_control.StepControl):
         self.raw=dict(np.load(directory/'raw.npz'));self.metadata=metadata
         overrides=np.load(directory/'model_overrides.npz')
         event.model.body_pos[:]=overrides['body_pos'];event.model.body_quat[:]=overrides['body_quat']
-        self.env=TaskEnv(metadata['scene'],paths=self.paths,model=event.model,data=event.data)
+        self.env=TaskEnv(metadata['scene'],paths=self.paths,model=event.model,data=event.data,robot=metadata.get('robot','g1'))
         self.env.config=metadata['config'];self.index=0;self.next_tick=time.monotonic();self.put_frame();self.report()
 
     def put_frame(self):
@@ -134,7 +135,9 @@ class ReplayPanel(plugin.ViewerPlugin):
             if ig.Button('Restart'):self.viewer.send_to_sim(ReplayCommand('seek',0))
             ig.SameLine()
             if ig.Button('Follow G1'):
-                self.viewer.camera.type=mujoco.mjtCamera.mjCAMERA_TRACKING;self.viewer.camera.trackbodyid=self.viewer.model.body('robot/pelvis').id
+                self.viewer.camera.type=mujoco.mjtCamera.mjCAMERA_TRACKING
+                name='robot/pelvis' if mujoco.mj_name2id(self.viewer.model,mujoco.mjtObj.mjOBJ_BODY,'robot/pelvis')>=0 else 'robot/torso_link4'
+                self.viewer.camera.trackbodyid=self.viewer.model.body(name).id
                 self.viewer.camera.distance=2.8
             ig.SameLine()
             if ig.Button('Head RGB view'):
@@ -152,8 +155,8 @@ class ReplayPanel(plugin.ViewerPlugin):
         ig.End()
 
 
-def replay(dataset_id='teleop_v1',port=8082,open_browser=False,paths=None,source='teleop'):
-    paths=paths or WorkspacePaths.discover();items=catalog(paths,dataset_id,source);simulation=ReplaySim(paths,items)
+def replay(dataset_id='teleop_v1',port=8082,open_browser=False,paths=None,source='teleop',robot=None):
+    paths=paths or WorkspacePaths.discover();items=catalog(paths,dataset_id,source,robot);simulation=ReplaySim(paths,items)
     bind=web_server.bind_public_socket;web_server.bind_public_socket=lambda host,port=0:bind('127.0.0.1',port)
     settings=paths.runtime/'config/replay.ini';settings.parent.mkdir(parents=True,exist_ok=True)
     load,save,reset=ux.load_settings,ux.save_settings,ux.reset_config

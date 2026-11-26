@@ -4,7 +4,7 @@ import time
 import numpy as np
 import mujoco
 from humble.envs.env import TaskEnv
-from humble.envs.controllers import FrozenRealMimic
+from humble.envs.robots.g1.realmimic import FrozenRealMimic
 from humble.envs.scenes import SCENES
 from humble.envs.paths import WorkspacePaths
 
